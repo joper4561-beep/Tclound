@@ -212,7 +212,7 @@ function customForm(k){ // k: 's' — Telegram Stars, 'c' — Crypto Bot
   <input id="cn" type="number" inputmode="numeric" min="1" max="1000" step="1" value="10">
   <div class="sp" style="margin-top:12px"><span class="mu sm">${st?'1 T-clound = 25 ⭐':'1 T-clound = 0.3389 TON'}</span><b id="cp"></b></div>
   <button class="bl" style="width:100%;margin-top:12px" data-a="cbuy" data-v="${k}">Оплатить</button></div>`);
- const upd=()=>{const n=+$('cn').value,ok=Number.isInteger(n)&&n>=1&&n<=1000;$('cp').textContent=!ok?'—':st?(n*25)+' ⭐':(n/5).toFixed(2)+' USDT'};
+ const upd=()=>{const n=+$('cn').value,ok=Number.isInteger(n)&&n>=1&&n<=1000;$('cp').textContent=!ok?'—':st?(n*25)+' ⭐':(n*0.3389).toFixed(4)+' TON'};
  $('cn').oninput=upd;upd();
 }
 const WALLET_TON='UQBkhbwB6HN50Vds5MU2gBaX9p-EnB7Ok3xdIIXC12Wa3-4U';
