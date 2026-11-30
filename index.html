@@ -198,7 +198,7 @@ async function buyD(id){ // донат: счёт в Telegram Stars создаё�
 }
 function sheet(t,h){$('shT').textContent=t;$('shB').innerHTML=h;$('sh').hidden=false;L($('sh'))}
 function openHelp(){sheet('Virtual currency','<div class="cd sm">T-clound — собственная внутриигровая единица.</div><div class="cd sm" style="margin-top:8px">Cloud T-clound — виртуальный симулятор майнинга. Майнинг, серверы, хешрейт, доходность, баланс и начисления — игровая механика. Реального майнинга, добычи криптовалюты и денежных выплат нет.</div><div class="cd sm" style="margin-top:8px">Everything in this app is virtual currency (T-clound). It cannot be withdrawn or exchanged for real money.</div><div class="cd sm" style="margin-top:8px">Сервер добывает ограниченное число T-clound в сутки, в том числе офлайн; находки сканера выдают накопленное. Симуляция: адреса вымышлены.</div><div class="cd sm" style="margin-top:8px">Покупка игрового предмета (один раз). T-clound — игровая валюта, вывод и обмен на реальные деньги не предусмотрены.</div>')}
-function openTopup(){sheet('Пополнить',[['stars','Telegram Stars','⭐ оплата внутри Telegram'],['nft','NFT',''],['crypto','Crypto Bot','оплата в USDT']]
+function openTopup(){sheet('Пополнить',[['stars','Telegram Stars','⭐ оплата внутри Telegram'],['nft','NFT','Перед покупкой напишите в поддержку @TCloundSupport, чтобы уточнить детали.'],['crypto','Crypto Bot','оплата в USDT']]
  .map(([v,t,d])=>`<div class="cd sp"><div><b>${t}</b>${d?`<div class="mu sm">${d}</div>`:''}</div><button class="bl" data-a="pm" data-v="${v}">Выбрать</button></div>`).join(''))}
 function payMethod(v){
  if(v=='nft'){$('sh').hidden=true;return openLink('support')}
