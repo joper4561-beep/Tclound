@@ -93,9 +93,12 @@ nav button.on{background:var(--in);color:var(--tx)}
 @keyframes startup-pulse{to{opacity:.25}}
 @keyframes startup-dismiss{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){
- #startup-scan,#startup-scan .scan-frame,#startup-scan .scan-logo,#startup-scan .scan-frame:before,#startup-scan .scan-frame:after,#startup-scan .scan-status:before{animation-duration:initial!important;animation-iteration-count:initial!important}
- #startup-scan{animation:none!important}
+ #startup-scan{animation:startup-dismiss .7s ease 3.4s forwards!important}
+ #startup-scan .scan-frame{animation:startup-frame-in .65s ease-out both!important}
+ #startup-scan .scan-logo{animation:startup-pulse 1.1s ease-in-out infinite alternate!important}
  #startup-scan .scan-frame:before{animation:startup-sweep 1.35s ease-in-out infinite!important}
+ #startup-scan .scan-frame:after{animation:startup-glow 1.8s linear infinite!important}
+ #startup-scan .scan-status:before{animation:startup-pulse .8s ease-in-out infinite alternate!important}
 }
 
 
