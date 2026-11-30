@@ -109,6 +109,8 @@ const RU='<span class="mu" style="font-size:.55em">T-clound</span>';
 const roll=()=>+(1.33+Math.random()*10.97).toFixed(2); // награда ключа 1.33–12.30
 let S={b:0,p:0,hid:0,own:{s0:1},mods:{},t:Date.now(),d:0,pr:[],log:[],ct:Date.now()+18e5,cv:roll(),th:'auto',sc:405,fc:0,ex:0,bx:0,fsb:0,dd:0,dg:0,fr:[],lang:'ru'},tab='home',sub='srv',k=0;
 try{Object.assign(S,JSON.parse(localStorage.getItem('cm4')||'{}'))}catch(e){}
+// Старые сохранения могли содержать паузу в 24 часа: ограничиваем остаток максимум пятью часами.
+S.ct=Math.min(Number(S.ct)||0,Date.now()+5*60*60*1000);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f=(n,d=0)=>n.toLocaleString('ru',{maximumFractionDigits:d});
@@ -181,7 +183,7 @@ function L(root){
 function toast(m){const t=$('toast');t.textContent=m;L(t);t.classList.add('show');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('show'),2200)}
 function pay(p,t){if(S.b+1e-9<p){toast('Не хватает T-clound');return 0}add(t,-p);return 1}
 function claim(){const g=S.p*(1-fee());if(g<1e-4)return;S.p=0;add('Сбор кластера',g);save();render()}
-function decrypt(){if(Date.now()<S.ct)return;add('Ключ расшифрован',S.cv);S.cv=roll();S.ct=Date.now()+864e5;save();render()}
+function decrypt(){if(Date.now()<S.ct)return;add('Ключ расшифрован',S.cv);S.cv=roll();S.ct=Date.now()+5*60*60*1000;save();render()}
 function buyS(id){const s=SV.find(x=>x.id==id);if(!pay(s.p,'Сервер '+s.n))return;S.own[id]=(S.own[id]||0)+1;save();render();toast('Сервер куплен')}
 function buyM(id){const m=MD.find(x=>x.id==id);if(S.mods[id]||!pay(m.p,'Модуль '+m.n))return;S.mods[id]=1;save();render();toast('Модуль подключён')}
 function daily(){if(Date.now()-S.d<864e5)return;S.d=Date.now();add('Ежедневный бонус',.1);save();render()}
