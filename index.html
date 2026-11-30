@@ -77,6 +77,15 @@ nav button.on{background:var(--in);color:var(--tx)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+
+/* Smooth horizontal transitions between tabs on phones */
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference){
+ #app.app-slide-next{animation:app-slide-next .24s cubic-bezier(.22,.61,.36,1) both}
+ #app.app-slide-prev{animation:app-slide-prev .24s cubic-bezier(.22,.61,.36,1) both}
+ @keyframes app-slide-next{from{transform:translateX(22px);opacity:.72}to{transform:translateX(0);opacity:1}}
+ @keyframes app-slide-prev{from{transform:translateX(-22px);opacity:.72}to{transform:translateX(0);opacity:1}}
+}
+
 </style></head><body class="home">
 <header><button class="rd" id="th" aria-label="Тема"><i></i></button><button class="chip" id="sv" aria-label="Баланс"><span class="bal"></span><span class="mu sm">T-clound</span></button></header>
 <main id="app"></main>
@@ -321,7 +330,7 @@ async function sendTransfer(){
  catch(e){toast(typeof e!=='number'?'Не удалось отправить перевод':e==429?'Лимит переводов на сегодня':e==404?'Пользователь не найден':e==400?'Проверьте сумму и ID':'Не удалось отправить перевод')}
 }
 function setLang(l){S.lang=l;save();render()}
-function go(t){try{tab=t;if(t=='fr')sync();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==t));render();scrollTo(0,0)}catch(e){console.error('T-clound navigation error:',e);const m=document.getElementById('app');if(m){m.innerHTML='<section class="cd"><b>Не удалось открыть раздел</b><p class="mu sm" id="render-error" style="overflow-wrap:anywhere"></p><button class="w" data-a="go" data-v="home">На главную</button></section>';const x=document.getElementById('render-error');if(x)x.textContent=String(e&&e.message||e)}document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t=='home'))}}
+function go(t){try{const order=['home','my','shop','fr','me'],from=order.indexOf(tab),to=order.indexOf(t),dir=to>from?'next':to<from?'prev':'';tab=t;if(t=='fr')sync();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==t));const m=$('app');m.classList.remove('app-slide-next','app-slide-prev');render();if(dir&&window.matchMedia('(max-width: 700px) and (prefers-reduced-motion: no-preference)').matches){void m.offsetWidth;m.classList.add(dir=='next'?'app-slide-next':'app-slide-prev')}scrollTo(0,0)}catch(e){console.error('T-clound navigation error:',e);const m=document.getElementById('app');if(m){m.innerHTML='<section class="cd"><b>Не удалось открыть раздел</b><p class="mu sm" id="render-error" style="overflow-wrap:anywhere"></p><button class="w" data-a="go" data-v="home">На главную</button></section>';const x=document.getElementById('render-error');if(x)x.textContent=String(e&&e.message||e)}document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t=='home'))}}
 
 const srow=s=>{const m=mul()*frm();return `<div class="cd"><div class="sp"><b class="h3">${s.n}</b>${s.tag?`<span class="tag b">${s.tag}</span>`:''}</div>
  <div class="mo mu">${s.cpu} · ${s.loc} · куплено: ${S.own[s.id]||0}</div>
