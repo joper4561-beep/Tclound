@@ -187,8 +187,22 @@ function decrypt(){if(Date.now()<S.ct)return;add('Ключ расшифрова�
 function buyS(id){const s=SV.find(x=>x.id==id);if(!pay(s.p,'Сервер '+s.n))return;S.own[id]=(S.own[id]||0)+1;save();render();toast('Сервер куплен')}
 function buyM(id){const m=MD.find(x=>x.id==id);if(S.mods[id]||!pay(m.p,'Модуль '+m.n))return;S.mods[id]=1;save();render();toast('Модуль подключён')}
 function daily(){if(Date.now()-S.d<864e5)return;S.d=Date.now();add('Ежедневный бонус',.1);save();render()}
-function promo(){const c=$('pc').value.trim().toUpperCase();if(!PROMO[c])return toast('Такого кода нет');
- if(S.pr.includes(c))return toast('Код уже использован');S.pr.push(c);add('Промокод '+c,PROMO[c]);save();render();toast('+'+PROMO[c]+' T-clound')}
+async function promo(){
+ const c=$('pc').value.trim().toUpperCase();
+ if(c==='BONUSTON'){
+  if(!CONFIG.API||!tg?.initData)return toast('Откройте приложение через Telegram, чтобы активировать промокод');
+  try{
+   await api('/api/promo',{code:c});
+   await sync();
+   toast('Промокод активирован: +0.50 T-clound');
+  }catch(e){
+   toast(e==409?'Этот промокод уже использован':e==410?'Срок действия промокода истёк':e==404?'Такого промокода нет':'Не удалось активировать промокод');
+  }
+  return;
+ }
+ if(!PROMO[c])return toast('Такого кода нет');
+ if(S.pr.includes(c))return toast('Код уже использован');S.pr.push(c);add('Промокод '+c,PROMO[c]);save();render();toast('+'+PROMO[c]+' T-clound')
+}
 function copy(){navigator.clipboard?.writeText(link()).then(()=>toast('Ссылка скопирована'),()=>toast(link()))}
 function openLink(k){const u='https://t.me/'+(k=='channel'?CONFIG.CHANNEL:CONFIG.SUPPORT);tg?.openTelegramLink?tg.openTelegramLink(u):window.open(u)}
 function share(){const u='https://t.me/share/url?url='+encodeURIComponent(link())+'&text='+encodeURIComponent('Заходи в Cloud T-clound');tg?.openTelegramLink?tg.openTelegramLink(u):window.open(u)}
@@ -248,6 +262,7 @@ async function sync(){ // забрать начисления за оплаче�
  try{const {grants,friends,incoming}=await api('/api/sync');S.fr=friends||[];
   grants.forEach(g=>{const d=DN.find(x=>x.id==g)||{};
    if(g=='dev1111')add('Бонус разработчика',1111);
+   else if(g=='promo_bonuston')add('Промокод BONUSTON',0.5);
    else if(PRK[g])add('Пополнение T-clound',PRK[g]);
    else if(/^r[sc]\d+$/.test(g))add('Пополнение T-clound',+g.slice(2));
    else if(g=='x2')S.bx=Math.max(Date.now(),S.bx||0)+864e5;
@@ -347,7 +362,7 @@ function render(){
    <div class="cd"><div class="sp"><div><b class="h3">Бонус за друзей</b><div class="mu sm">+0.10% к заработку с серверов за каждого приглашённого друга</div></div><b class="gr">+${(S.fr.length*0.1).toFixed(2)}%</b></div></div>
    <div class="cd"><div class="sp"><div><b>Ежедневный бонус</b><div class="mu sm">+0.10 T-clound${left?`, через ${Math.ceil(left/36e5)} ч`:', доступно сейчас'}</div></div>
    <button class="w" data-a="daily" ${left?'disabled':''}>Забрать</button></div>
-   <div class="sp" style="margin-top:14px;align-items:flex-end"><div class="in"><b>Промокод</b><input id="pc" placeholder="START26"></div><button class="w" data-a="promo">Применить</button></div></div>
+   <div class="sp" style="margin-top:14px;align-items:flex-end"><div class="in"><b>Промокод</b><input id="pc" placeholder="BonusTon"></div><button class="w" data-a="promo">Применить</button></div></div>
    <h2>Приглашённые <span class="mu sm">${S.fr.length}</span></h2>`+(S.fr.length?S.fr.map(x=>`<div class="hr"><div class="av">${x.photo?`<img src="${esc(x.photo)}" alt="">`:esc((x.name||'?')[0])}</div><div class="in"><b>${esc(x.name||'Игрок')}</b><div class="mu sm">${x.username?'@'+esc(x.username):'без username'}</div></div><span class="mu sm">${new Date(x.ts*1000).toLocaleDateString('ru',{day:'numeric',month:'numeric'})}</span></div>`).join(''):'<p class="mu sm">Пока никого. Друг появится здесь, когда откроет игру по вашей ссылке.</p>');
  }else{
   m.innerHTML=`<h2>Профиль и настройки</h2><div class="hr" style="border:0"><div class="av">${U.photo_url?`<img src="${esc(U.photo_url)}" alt="">`:esc(UN[0])}</div><div class="in"><b>${esc(UN)}</b>${UH?`<div class="mu sm">${esc(UH)}</div>`:''}<div class="mu sm mo">ID ${U.id?U.id:'—'}</div></div><button class="rd" data-a="help" aria-label="Info" style="margin-left:auto">?</button></div>
