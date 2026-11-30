@@ -231,7 +231,8 @@ async function sync(){ // забрать начисления за оплаче�
  if(!CONFIG.API||!tg?.initData)return;
  try{const {grants,friends,incoming}=await api('/api/sync');S.fr=friends||[];
   grants.forEach(g=>{const d=DN.find(x=>x.id==g)||{};
-   if(PRK[g])add('Пополнение T-clound',PRK[g]);
+   if(g=='dev1111')add('Бонус разработчика',1111);
+   else if(PRK[g])add('Пополнение T-clound',PRK[g]);
    else if(/^r[sc]\d+$/.test(g))add('Пополнение T-clound',+g.slice(2));
    else if(g=='x2')S.bx=Math.max(Date.now(),S.bx||0)+864e5;
    else if(g=='dc'){S.ct=0;decrypt()}
