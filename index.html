@@ -76,7 +76,29 @@ nav button.on{background:var(--in);color:var(--tx)}
 .lk{flex:1;min-width:0;background:var(--in);border:1px solid var(--bd);border-radius:12px;padding:8px 10px}.lk code{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lnk{cursor:pointer;user-select:none}.lnk:active{opacity:.6}.lnk .chev{color:var(--mu);flex:none}.ic.sup{background:#24262B;color:#D7D9DE}#toast{position:fixed;left:50%;bottom:calc(88px + var(--sab,0px));transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:999px;opacity:0;transition:.2s;font-size:12px;font-weight:500;pointer-events:none;max-width:90vw}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* T-clound startup system scan */
+#startup-scan{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#050608;color:#F5F7FA;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#startup-scan.done{opacity:0;visibility:hidden;pointer-events:none}
+#startup-scan .scan-logo{position:relative;font:600 34px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-shadow:0 0 22px #36baff66}
+#startup-scan .scan-frame{position:relative;padding:22px 30px;border:1px solid #253747;border-radius:16px;background:linear-gradient(145deg,#101820,#080b10);box-shadow:0 0 38px #168bca18,inset 0 0 24px #168bca0d;overflow:hidden}
+#startup-scan .scan-frame:before{content:"";position:absolute;left:0;right:0;top:-3px;height:2px;background:#66d5ff;box-shadow:0 0 9px 3px #20aaffaa;animation:startup-sweep 1.35s ease-in-out infinite}
+#startup-scan .scan-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,#36baff0a,transparent);transform:translateY(-100%);animation:startup-glow 1.8s linear infinite;pointer-events:none}
+#startup-scan .scan-status{font:500 11px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.24em;color:#7e9aaa}
+#startup-scan .scan-status:before{content:"";display:inline-block;width:6px;height:6px;margin:0 9px 1px 0;border-radius:50%;background:#48c9ff;box-shadow:0 0 10px #48c9ff;animation:startup-pulse .8s ease-in-out infinite alternate}
+#startup-scan .scan-status.online{color:#7ee7b0}
+#startup-scan .scan-status.online:before{background:#52e39b;box-shadow:0 0 10px #52e39b;animation:none}
+@keyframes startup-sweep{0%{top:-3px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% + 3px);opacity:0}}
+@keyframes startup-glow{to{transform:translateY(100%)}}
+@keyframes startup-pulse{to{opacity:.25}}
+@media(prefers-reduced-motion:reduce){#startup-scan .scan-frame:before,#startup-scan .scan-frame:after,#startup-scan .scan-status:before{animation:none}}
+
 </style></head><body class="home">
+<div id="startup-scan" role="status" aria-label="T-clound system startup">
+ <div class="scan-frame"><div class="scan-logo">T-clound</div></div>
+ <div class="scan-status" id="startup-status">SYSTEM CHECK...</div>
+</div>
+
 <header><button class="rd" id="th" aria-label="Тема"><i></i></button><button class="chip" id="sv" aria-label="Баланс"><span class="bal"></span><span class="mu sm">T-clound</span></button></header>
 <main id="app"></main>
 <nav>
@@ -85,6 +107,17 @@ nav button.on{background:var(--in);color:var(--tx)}
 <div id="sh" class="sh" hidden><div class="sheet"><div class="sp"><b class="h3" id="shT"></b><button class="gy" data-a="close">✕</button></div><div id="shB" style="margin-top:6px"></div></div></div>
 <div id="toast"></div>
 <script>
+
+(function(){
+ const screen=document.getElementById('startup-scan');
+ if(!screen)return;
+ const status=document.getElementById('startup-status');
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ window.setTimeout(()=>{if(status){status.textContent='SYSTEM ONLINE';status.classList.add('online')}},reduced?150:1250);
+ window.setTimeout(()=>screen.classList.add('done'),reduced?500:2350);
+ window.setTimeout(()=>screen.remove(),reduced?1000:2900);
+})();
+
 const CONFIG={BOT:'BotCloundBot',API:'https://tclound-server.onrender.com',CHANNEL:'TClound',SUPPORT:'TCloundSupport'}; // BOT — username бота без @; API — URL бэкенда
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();tg?.disableVerticalSwipes?.();
 const U=tg?.initDataUnsafe?.user||{id:0,first_name:'Игрок'}; // реальные данные Telegram: id, имя, username, photo_url
