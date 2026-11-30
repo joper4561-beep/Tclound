@@ -183,7 +183,7 @@ function L(root){
 function toast(m){const t=$('toast');t.textContent=m;L(t);t.classList.add('show');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('show'),2200)}
 function pay(p,t){if(S.b+1e-9<p){toast('Не хватает T-clound');return 0}add(t,-p);return 1}
 function claim(){const g=S.p*(1-fee());if(g<1e-4)return;S.p=0;add('Сбор кластера',g);save();render()}
-function decrypt(){if(Date.now()<S.ct)return;add('Ключ расшифрован',S.cv);S.cv=roll();S.ct=Date.now()+5*60*60*1000;save();render()}
+function decrypt(paid=false){if(!paid&&(!S.mods.dec||Date.now()<S.ct))return;add('Ключ расшифрован',S.cv);S.cv=roll();S.ct=Date.now()+5*60*60*1000;save();render()}
 function buyS(id){const s=SV.find(x=>x.id==id);if(!pay(s.p,'Сервер '+s.n))return;S.own[id]=(S.own[id]||0)+1;save();render();toast('Сервер куплен')}
 function buyM(id){const m=MD.find(x=>x.id==id);if(S.mods[id]||!pay(m.p,'Модуль '+m.n))return;S.mods[id]=1;save();render();toast('Модуль подключён')}
 function daily(){if(Date.now()-S.d<864e5)return;S.d=Date.now();add('Ежедневный бонус',.1);save();render()}
@@ -266,7 +266,7 @@ async function sync(){ // забрать начисления за оплаче�
    else if(PRK[g])add('Пополнение T-clound',PRK[g]);
    else if(/^r[sc]\d+$/.test(g))add('Пополнение T-clound',+g.slice(2));
    else if(g=='x2')S.bx=Math.max(Date.now(),S.bx||0)+864e5;
-   else if(g=='dc'){S.ct=0;decrypt()}
+   else if(g=='dc'){S.ct=0;decrypt(true)}
    else if(SVG[g]){S.own[SVG[g]]=(S.own[SVG[g]]||0)+1;if(g=='fs')S.fsb=1}});
   (incoming||[]).forEach(x=>add('Перевод от '+(x.name||'игрока'),+x.amount));
   const n=grants.length+(incoming||[]).length;if(n){save();toast(grants.length?'Покупка получена':'Перевод получен')}if(n||tab=='fr')render()}catch(e){}
@@ -336,7 +336,7 @@ function render(){
     <div class="sp" style="align-items:flex-end"><div><b class="big" id="pd"></b><div class="mo mu2" style="margin-top:4px">Сегодня <span id="dg"></span> · <span id="dy"></span> в сутки</div></div><button class="gy s" id="cb" data-a="claim">Забрать</button></div>
    </section>
    <section class="note"><span class="note-ic">↓</span><div class="in"><b class="note-t" id="nt"></b><div class="mu2 sm" id="nd"></div></div><b class="gr" id="nv"></b></section>
-   <section class="cd am" data-a="dec"><div class="sp"><span class="ic a">🔒</span><div class="in"><b>Зашифрованный ключ</b><div class="mo mu" id="cs"></div></div>
+   <section class="cd am"><div class="sp"><span class="ic a">🔒</span><div class="in"><b>Зашифрованный ключ</b><div class="mo mu" id="cs"></div></div>
    <div style="text-align:right"><b class="am2" id="cr"></b><div class="mo mu" id="ct"></div></div></div>
    <button class="bl" id="dcb" data-a="don" data-v="dc" style="width:100%;margin-top:10px">Открыть сейчас · 200 ⭐</button></section>
    <section class="cd"><div class="sp"><div><b class="h3">Список адресов</b><div class="mu sm"><span id="scn"></span> адресов</div></div><button class="bl s" data-a="ex" id="exb"></button></div>
@@ -396,7 +396,7 @@ function live(){
  $('nd').textContent=last?new Date(last.ts).toLocaleString('ru',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'Сбор, бонусы и переводы появятся здесь';
  $('nv').textContent=last?'+'+last.a.toFixed(6)+' T-clound':'—';
  $('cr').textContent='+'+f(S.cv,2)+' T-clound';$('ct').textContent=left>0?hms(left):'Готов';
- $('cs').textContent=CA+(left>0?' · зашифрован':' · нажмите, чтобы расшифровать');$('dcb').style.display=left>0?'':'none';
+ $('cs').textContent=CA+' · открытие только за Telegram Stars';$('dcb').style.display='';
  $('scn').textContent=S.sc;$('exb').textContent=S.ex?'Свернуть':'Управлять';
  $('sc').innerHTML=SC.slice(0,S.ex?12:4).map(r=>{const a=Math.round((Date.now()-r.ts)/1e3);
   return `<div class="ar"><span class="mo">${r.v?'<i class="dot"></i>':''}${r.a}</span><span class="ar-r">${r.v?`<span class="mu sm">${a<60?a+' с':(a/60|0)+' м'}</span><b class="gr">+${r.v.toFixed(6)}</b><span class="tag">Найден</span>`:'<span class="mu sm">0.00</span><span class="tag n">Проверен</span>'}</span></div>`}).join('');
