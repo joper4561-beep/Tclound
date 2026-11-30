@@ -92,7 +92,11 @@ nav button.on{background:var(--in);color:var(--tx)}
 @keyframes startup-glow{to{transform:translateY(100%)}}
 @keyframes startup-pulse{to{opacity:.25}}
 @keyframes startup-dismiss{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){#startup-scan{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+ #startup-scan,#startup-scan .scan-frame,#startup-scan .scan-logo,#startup-scan .scan-frame:before,#startup-scan .scan-frame:after,#startup-scan .scan-status:before{animation-duration:initial!important;animation-iteration-count:initial!important}
+ #startup-scan{animation:none!important}
+ #startup-scan .scan-frame:before{animation:startup-sweep 1.35s ease-in-out infinite!important}
+}
 
 
 
@@ -108,7 +112,7 @@ nav button.on{background:var(--in);color:var(--tx)}
 <script>
 
 // Update the startup label; CSS guarantees the overlay disappears even if JS is delayed.
-(function(){const status=document.getElementById('startup-status');if(status)window.setTimeout(()=>{status.textContent='SYSTEM ONLINE';status.classList.add('online')},1900)})();
+(function(){const screen=document.getElementById('startup-scan'),status=document.getElementById('startup-status');if(status)window.setTimeout(()=>{status.textContent='SYSTEM ONLINE';status.classList.add('online')},1900);if(screen)window.setTimeout(()=>{screen.style.opacity='0';screen.style.visibility='hidden'},4300)})();
 const CONFIG={BOT:'BotCloundBot',API:'https://tclound-server.onrender.com',CHANNEL:'TClound',SUPPORT:'TCloundSupport'}; // BOT — username бота без @; API — URL бэкенда
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();tg?.disableVerticalSwipes?.();
 const U=tg?.initDataUnsafe?.user||{id:0,first_name:'Игрок'}; // реальные данные Telegram: id, имя, username, photo_url
