@@ -401,7 +401,7 @@ function live(){
  $('cr').textContent='+'+f(S.cv,2)+' T-clound';$('ct').textContent=left>0?hms(left):'Готов';
  $('cs').textContent=CA+' · открытие только за Telegram Stars';$('dcb').style.display='';
  $('scn').textContent=S.sc;$('exb').textContent=S.ex?'Свернуть':'Управлять';
- $('sc').innerHTML=SC.slice(0,S.ex?12:4).map(r=>{const a=Math.round((Date.now()-r.ts)/1e3);
+ $('sc').innerHTML=SC.slice(0,S.ex?12:7).map(r=>{const a=Math.round((Date.now()-r.ts)/1e3);
   return `<div class="ar"><span class="mo">${r.v?'<i class="dot"></i>':''}${r.a}</span><span class="ar-r">${r.v?`<span class="mu sm">${a<60?a+' с':(a/60|0)+' м'}</span><b class="gr">+${r.v.toFixed(6)}</b><span class="tag">Найден</span>`:'<span class="mu sm">0.00</span><span class="tag n">Проверен</span>'}</span></div>`}).join('');
  L(document.body);
 }
