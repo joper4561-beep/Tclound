@@ -91,7 +91,7 @@ nav button.on{background:var(--in);color:var(--tx)}
 @keyframes startup-sweep{0%{top:-3px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% + 3px);opacity:0}}
 @keyframes startup-glow{to{transform:translateY(100%)}}
 @keyframes startup-pulse{to{opacity:.25}}
-@media(prefers-reduced-motion:reduce){#startup-scan .scan-frame:before,#startup-scan .scan-frame:after,#startup-scan .scan-status:before{animation:none}}
+@media(prefers-reduced-motion:reduce){#startup-scan .scan-frame:before{animation:startup-sweep 1.35s ease-in-out infinite!important}#startup-scan .scan-frame:after,#startup-scan .scan-status:before{animation:none!important}}
 
 </style></head><body class="home">
 <div id="startup-scan" role="status" aria-label="T-clound system startup">
@@ -113,9 +113,9 @@ nav button.on{background:var(--in);color:var(--tx)}
  if(!screen)return;
  const status=document.getElementById('startup-status');
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- window.setTimeout(()=>{if(status){status.textContent='SYSTEM ONLINE';status.classList.add('online')}},reduced?150:1250);
- window.setTimeout(()=>screen.classList.add('done'),reduced?500:2350);
- window.setTimeout(()=>screen.remove(),reduced?1000:2900);
+ window.setTimeout(()=>{if(status){status.textContent='SYSTEM ONLINE';status.classList.add('online')}},reduced?900:2200);
+ window.setTimeout(()=>screen.classList.add('done'),reduced?1800:3900);
+ window.setTimeout(()=>screen.remove(),reduced?2300:4500);
 })();
 
 const CONFIG={BOT:'BotCloundBot',API:'https://tclound-server.onrender.com',CHANNEL:'TClound',SUPPORT:'TCloundSupport'}; // BOT — username бота без @; API — URL бэкенда
