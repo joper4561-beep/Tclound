@@ -322,7 +322,7 @@ async function sendTransfer(){
  catch(e){toast(typeof e!=='number'?'Не удалось отправить перевод':e==429?'Лимит переводов на сегодня':e==404?'Пользователь не найден':e==400?'Проверьте сумму и ID':'Не удалось отправить перевод')}
 }
 function setLang(l){S.lang=l;save();render()}
-function go(t){tab=t;if(t=='fr')sync();document.body.className=t;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==t));try{render()}catch(e){const m=$('app');m.innerHTML='<section class="cd"><b>Не удалось открыть раздел</b><p class="mu sm" id="render-error" style="overflow-wrap:anywhere"></p><button class="w" data-a="go" data-v="home">На главную</button></section>';const x=$('render-error');if(x)x.textContent=String(e&&e.message||e);console.error('T-clound render error:',e)}scrollTo(0,0)}
+function go(t){try{tab=t;if(t=='fr')sync();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==t));render();scrollTo(0,0)}catch(e){console.error('T-clound navigation error:',e);const m=document.getElementById('app');if(m){m.innerHTML='<section class="cd"><b>Не удалось открыть раздел</b><p class="mu sm" id="render-error" style="overflow-wrap:anywhere"></p><button class="w" data-a="go" data-v="home">На главную</button></section>';const x=document.getElementById('render-error');if(x)x.textContent=String(e&&e.message||e)}document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t=='home'))}}
 
 const srow=s=>{const m=mul()*frm();return `<div class="cd"><div class="sp"><b class="h3">${s.n}</b>${s.tag?`<span class="tag b">${s.tag}</span>`:''}</div>
  <div class="mo mu">${s.cpu} · ${s.loc} · куплено: ${S.own[s.id]||0}</div>
