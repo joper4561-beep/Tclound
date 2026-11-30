@@ -135,7 +135,7 @@ function accrue(t0,t1){let t=Math.max(t0,t1-30*864e5),sum=0; // работает
 const save=()=>{try{localStorage.setItem('cm4',JSON.stringify(S))}catch(e){}};
 const add=(t,a)=>{S.b=Math.round((S.b+a)*1e6)/1e6;S.log.unshift({t,a,ts:Date.now()});S.log.length=Math.min(S.log.length,40)};
 const jit=()=>pw()*(1+(Math.random()-.5)*.06);
-const H=Array.from({length:60},jit),SC=Array.from({length:8},()=>({a:ad(),v:0,ts:Date.now()})),CA=ad();
+const H=Array.from({length:60},jit),SC=Array.from({length:12},()=>({a:ad(),v:0,ts:Date.now()})),CA=ad();
 S.p+=accrue(S.t,Date.now());S.t=Date.now(); // офлайн-добыча
 const link=()=>`https://t.me/${CONFIG.BOT}?startapp=ref_${U.id}`;
 
@@ -398,7 +398,7 @@ function live(){
  $('cr').textContent='+'+f(S.cv,2)+' T-clound';$('ct').textContent=left>0?hms(left):'Готов';
  $('cs').textContent=CA+(left>0?' · зашифрован':' · нажмите, чтобы расшифровать');$('dcb').style.display=left>0?'':'none';
  $('scn').textContent=S.sc;$('exb').textContent=S.ex?'Свернуть':'Управлять';
- $('sc').innerHTML=SC.slice(0,S.ex?8:4).map(r=>{const a=Math.round((Date.now()-r.ts)/1e3);
+ $('sc').innerHTML=SC.slice(0,S.ex?12:4).map(r=>{const a=Math.round((Date.now()-r.ts)/1e3);
   return `<div class="ar"><span class="mo">${r.v?'<i class="dot"></i>':''}${r.a}</span><span class="ar-r">${r.v?`<span class="mu sm">${a<60?a+' с':(a/60|0)+' м'}</span><b class="gr">+${r.v.toFixed(6)}</b><span class="tag">Найден</span>`:'<span class="mu sm">0.00</span><span class="tag n">Проверен</span>'}</span></div>`}).join('');
  L(document.body);
 }
@@ -421,7 +421,7 @@ setInterval(()=>{k++;const now=Date.now();S.hid+=accrue(S.t,now);S.t=now;
  if(S.mods.dec&&now>=S.ct)decrypt();
  H.push(jit());H.shift();
  if(k%2==0){const v=Math.random()<.1?S.hid:0;if(v>0){S.p+=v;S.hid=0;S.fc++}
-  S.sc+=Math.max(1,Math.round(pw()/350));SC.unshift({a:ad(),v,ts:now});SC.length=Math.min(SC.length,8)}
+  S.sc+=Math.max(1,Math.round(pw()/350));SC.unshift({a:ad(),v,ts:now});SC.length=Math.min(SC.length,12)}
  if(S.mods.auto){S.b=Math.round((S.b+S.p*(1-fee()))*1e6)/1e6;S.p=0}
  if(k%5==0)save();live()},1000);
 addEventListener('pagehide',save);
