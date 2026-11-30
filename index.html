@@ -106,7 +106,7 @@ const DN=[ // игровые предметы за Telegram Stars
 const PK=[{s:'p1',n:'Пакет «Старт»',r:5,st:50,u:1},{s:'p2',n:'Пакет «Профи»',r:30,st:250,u:5}];
 const PRK={p1:5,p2:30,cp1:5,cp2:30},SVG={fs:'s3',sv3:'s3'},PROMO={START26:.5,MINER:.25};
 const RU='<span class="mu" style="font-size:.55em">T-clound</span>';
-const roll=()=>+(2.34+Math.random()*2.98).toFixed(2); // награда ключа 2.34–5.32
+const roll=()=>+(1.33+Math.random()*10.97).toFixed(2); // награда ключа 1.33–12.30
 let S={b:0,p:0,hid:0,own:{s0:1},mods:{},t:Date.now(),d:0,pr:[],log:[],ct:Date.now()+18e5,cv:roll(),th:'auto',sc:405,fc:0,ex:0,bx:0,fsb:0,dd:0,dg:0,fr:[],lang:'ru'},tab='home',sub='srv',k=0;
 try{Object.assign(S,JSON.parse(localStorage.getItem('cm4')||'{}'))}catch(e){}
 const $=id=>document.getElementById(id);
