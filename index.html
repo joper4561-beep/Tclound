@@ -205,16 +205,16 @@ function openTopup(){sheet('Пополнить',[['stars','Telegram Stars','⭐ 
 function payMethod(v){
  if(v=='nft'){$('sh').hidden=true;return openLink('support')}
  const st=v=='stars';
- sheet(st?'Telegram Stars':'Crypto Bot',PK.map(p=>`<div class="cd sp"><div><b>${p.n}</b><div class="mu sm">+${p.r} T-clound</div></div><button class="bl" data-a="${st?'don':'cpay'}" data-v="${st?p.s:'c'+p.s}">${st?p.st+' ⭐':p.u+' USDT'}</button></div>`).join('')+
+ sheet(st?'Telegram Stars':'Crypto Bot',
   `<button class="bl" style="width:100%;margin-top:10px" data-a="custom" data-v="${st?'s':'c'}">Другое количество</button>`);
 }
 function customForm(k){ // k: 's' — Telegram Stars, 'c' — Crypto Bot
  const st=k=='s';
  sheet(st?'Telegram Stars · другое количество':'Crypto Bot · другое количество',`<div class="cd"><div class="mu sm">Сколько T-clound купить? От 1 до 1000.</div>
   <input id="cn" type="number" inputmode="numeric" min="1" max="1000" step="1" value="10">
-  <div class="sp" style="margin-top:12px"><span class="mu sm">${st?'1 T-clound = 10 ⭐':'5 T-clound = 1 USDT'}</span><b id="cp"></b></div>
+  <div class="sp" style="margin-top:12px"><span class="mu sm">${st?'1 T-clound = 25 ⭐':'5 T-clound = 1 USDT'}</span><b id="cp"></b></div>
   <button class="bl" style="width:100%;margin-top:12px" data-a="cbuy" data-v="${k}">Оплатить</button></div>`);
- const upd=()=>{const n=+$('cn').value,ok=Number.isInteger(n)&&n>=1&&n<=1000;$('cp').textContent=!ok?'—':st?(n*10)+' ⭐':(n/5).toFixed(2)+' USDT'};
+ const upd=()=>{const n=+$('cn').value,ok=Number.isInteger(n)&&n>=1&&n<=1000;$('cp').textContent=!ok?'—':st?(n*25)+' ⭐':(n/5).toFixed(2)+' USDT'};
  $('cn').oninput=upd;upd();
 }
 function customBuy(k){const n=+$('cn').value;
