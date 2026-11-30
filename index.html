@@ -82,7 +82,7 @@ nav button.on{background:var(--in);color:var(--tx)}
 <div id="sh" class="sh" hidden><div class="sheet"><div class="sp"><b class="h3" id="shT"></b><button class="gy" data-a="close">✕</button></div><div id="shB" style="margin-top:6px"></div></div></div>
 <div id="toast"></div>
 <script>
-const CONFIG={BOT:'your_bot_username',API:'',CHANNEL:'TClound',SUPPORT:'TCloundSupport'}; // BOT — username бота без @; API — URL бэкенда (bot.py), нужен для донатов
+const CONFIG={BOT:'BotCloundBot',API:'https://tclound-server.onrender.com',CHANNEL:'TClound',SUPPORT:'TCloundSupport'}; // BOT — username бота без @; API — URL бэкенда
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();tg?.disableVerticalSwipes?.();
 const U=tg?.initDataUnsafe?.user||{id:0,first_name:'Игрок'}; // реальные данные Telegram: id, имя, username, photo_url
 const UN=[U.first_name,U.last_name].filter(Boolean).join(' ')||'Игрок';
