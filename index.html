@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cloud T-clound</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#08090C;--cd:#111216;--cg:#111216;--cd2:#17181E;--in:#1D1E25;--bd:#292A31;--cb:#292A31;--tx:#F5F5F7;--mu:#888A94;--mu2:#555761;--gr:#16D47A;--gs:#103A29;--bl:#168BFF;--bs:#102A48;--rd:#F05252;--or:#F5A623;color-scheme:dark}
+:root[data-theme=light]{--bg:#F4F5F8;--cd:#FFFFFF;--cg:#FFFFFF;--cd2:#F7F8FA;--in:#EEF0F4;--bd:#DCDFE6;--cb:#DCDFE6;--tx:#111217;--mu:#5B5E68;--mu2:#8A8D97;--gr:#0DAA63;--gs:#DDF6EA;--bl:#1378E8;--bs:#E2EFFF;--rd:#E5484D;--or:#E0901A;color-scheme:light}
+html{background:var(--bg);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+button,input{font-family:inherit}
+body{margin:0 auto;max-width:520px;min-height:var(--vh,100dvh);background:var(--bg);color:var(--tx);font:13px/1.45 Inter,"SF Pro Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(max(var(--sat,0px),env(safe-area-inset-top,0px)) + 6px) 12px calc(84px + max(var(--sab,0px),env(safe-area-inset-bottom,0px)));font-variant-numeric:tabular-nums;touch-action:manipulation}
+b{font-weight:500}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 0 4px}
+.rd,.chip{height:36px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font-size:12px;font-weight:500}
+.rd{width:36px;border-radius:50%;display:grid;place-items:center;padding:0;flex:none}
+.rd i{width:14px;height:14px;border-radius:50%;background:var(--tx)}
+.chip{padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;max-width:60%}
+.chip .bal{font-weight:600}
+h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:14px 0 2px}
+.h3{font-size:14px;font-weight:500}
+.mu{color:var(--mu)}.mu2{color:var(--mu2)}.sm{font-size:11px}.gr{color:var(--gr)}
+.mo{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px}
+.in{flex:1}
+.cd{background:var(--cg);border:1px solid var(--cb);border-radius:16px;padding:14px;margin-top:10px}
+.am{border-color:#ffb02066;background:#ffb02012;cursor:pointer}.am b.am2{color:var(--or)}
+.cd.am{border-color:#ffb02066;border-radius:20px}
+.sp{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--gs);color:var(--gr);white-space:nowrap}
+.tag.b{background:var(--bs);color:var(--bl)}
+.ic{width:36px;height:36px;flex:none;border-radius:10px;background:var(--in);display:grid;place-items:center;font-size:15px}
+.ic.a{background:#ffb02026}.ic.g2{background:var(--gs);color:var(--gr)}
+.chart{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;margin:12px 0}
+.plot{position:relative;height:clamp(72px,22vw,104px)}.plot svg{width:100%;height:100%;display:block}.cdot{position:absolute;right:-4px;width:8px;height:8px;border-radius:50%;background:var(--gr)}
+.big{font-size:24px;font-weight:600;display:block;line-height:1.15;letter-spacing:-.02em}
+.pr{font-size:14px;font-weight:600}
+.w,.bl,.gy{border:1px solid transparent;border-radius:999px;font-size:12px;font-weight:500;padding:8px 16px;min-height:34px;white-space:nowrap}
+.w{background:var(--tx);color:var(--bg)}
+.bl{background:var(--bl);color:#fff}
+.gy{background:var(--in);color:var(--tx);border-color:var(--bd)}
+.w:disabled,.bl:disabled,.gy:disabled{opacity:.35}
+.w.bought{background:var(--rd);color:#fff}.w.bought:disabled{opacity:1}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 8px}
+.g>div{font-size:11px;color:var(--mu);background:var(--in);border-radius:10px;padding:8px 10px}
+.g b{display:block;font-size:13px;font-weight:500;color:var(--tx)}
+.g b.gr{color:var(--gr)}
+.g small{display:block;font-size:10px;color:var(--mu2)}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;gap:8px;background:var(--in);margin-top:6px}
+.sr.f{background:var(--gs)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gr);margin-right:8px;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.35}}
+.seg{display:flex;background:var(--in);border:1px solid var(--bd);border-radius:999px;padding:3px;margin-top:10px}
+.seg button{flex:1;border:0;background:none;color:var(--mu);padding:7px 10px;border-radius:999px;font-size:12px;font-weight:500}
+.seg button.on{background:var(--tx);color:var(--bg)}
+input{width:100%;margin-top:6px;background:var(--in);border:1px solid var(--bd);border-radius:10px;color:var(--tx);padding:9px 10px;font-size:13px}
+.av{width:40px;height:40px;flex:none;border-radius:50%;background:var(--in);display:grid;place-items:center;font-weight:600;font-size:14px;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.bar{height:6px;background:var(--in);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--gr);width:0}
+.hr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.hi{display:flex;align-items:center;gap:12px;background:var(--in);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:6px}
+.hi .ic{background:var(--cd)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + max(var(--sab,0px),env(safe-area-inset-bottom,0px)));width:calc(100% - 24px);max-width:496px;display:flex;gap:2px;padding:4px;background:var(--bg);border:1px solid var(--bd);border-radius:999px;z-index:5}
+nav button{flex:1;min-width:0;border:0;background:none;color:var(--mu);border-radius:999px;padding:5px 0 4px;font-size:10px;font-weight:500;min-height:46px;line-height:1.15}
+nav button i{display:block;font-style:normal;font-size:15px;line-height:1.2}
+nav button span{display:block;margin-top:1px}
+nav button.on{background:var(--in);color:var(--tx)}
+.sh{position:fixed;inset:0;background:#000000aa;display:flex;align-items:flex-end;justify-content:center;z-index:20}.sh[hidden]{display:none}
+.sheet{width:100%;max-width:520px;background:var(--cd);border:1px solid var(--bd);border-bottom:0;border-radius:18px 18px 0 0;padding:16px 14px calc(16px + max(var(--sab,0px),env(safe-area-inset-bottom,0px)));max-height:80vh;overflow:auto}
+.sheet .cd{background:var(--cd2)}
+.spd{font-size:16px;font-weight:600;letter-spacing:-.01em}.cfg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.cfg span{font-size:10px;color:var(--mu);background:var(--in);border-radius:8px;padding:4px 8px}.cfg b{color:var(--tx);font-weight:500}.gy.s,.bl.s{min-height:30px;padding:5px 12px;font-size:11px}.note{display:flex;align-items:center;gap:10px;background:#2A1D0E;border:1px solid #3F2B12;border-radius:14px;padding:10px 12px;margin-top:10px}.note-ic{width:30px;height:30px;flex:none;border-radius:50%;background:#3F2B12;display:grid;place-items:center;color:var(--gr);font-size:14px;font-weight:600}.note-t{display:block;font-size:13px;font-weight:500}.ar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.ar:last-child{border-bottom:0}.ar>.mo{font-size:11px;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.ar-r{display:flex;align-items:center;gap:8px;font-size:11px;white-space:nowrap;flex:none}.tag.n{background:var(--in);color:var(--mu)}
+.lk{flex:1;min-width:0;background:var(--in);border:1px solid var(--bd);border-radius:12px;padding:8px 10px}.lk code{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lnk{cursor:pointer;user-select:none}.lnk:active{opacity:.6}.lnk .chev{color:var(--mu);flex:none}.ic.sup{background:var(--bs);color:var(--bl)}#toast{position:fixed;left:50%;bottom:calc(88px + var(--sab,0px));transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:999px;opacity:0;transition:.2s;font-size:12px;font-weight:500;pointer-events:none;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body class="home">
+<header><button class="rd" id="th" aria-label="Тема"><i></i></button><button class="chip" id="sv" aria-label="Баланс"><span class="bal"></span><span class="mu sm">T-clound</span></button></header>
+<main id="app"></main>
+<nav>
+ <button data-t="home" class="on"><i>⛏</i><span>Главная</span></button><button data-t="my"><i>▤</i><span>Серверы</span></button><button data-t="shop"><i>🛒</i><span>Магазин</span></button><button data-t="fr"><i>👥</i><span>Друзья</span></button><button data-t="me"><i>👤</i><span>Профиль</span></button>
+</nav>
+<div id="sh" class="sh" hidden><div class="sheet"><div class="sp"><b class="h3" id="shT"></b><button class="gy" data-a="close">✕</button></div><div id="shB" style="margin-top:6px"></div></div></div>
+<div id="toast"></div>
+<script>
+const CONFIG={BOT:'your_bot_username',API:'',CHANNEL:'TClound',SUPPORT:'TCloundSupport'}; // BOT — username бота без @; API — URL бэкенда (bot.py), нужен для донатов
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();tg?.disableVerticalSwipes?.();
+const U=tg?.initDataUnsafe?.user||{id:0,first_name:'Игрок'}; // реальные данные Telegram: id, имя, username, photo_url
+const UN=[U.first_name,U.last_name].filter(Boolean).join(' ')||'Игрок';
+const UH=U.username?'@'+U.username:'';
+// lo–hi: добыча в сутки (T-clound) за один сервер; p: цена в T-clound
+const SV=[
+ {id:'s0',n:'Shared-0 · 0.25 vCPU / 256 MB',v:.25,cpu:'EPYC Shared',loc:'NL-AMS',kh:350,lo:.30,hi:.90,p:0},
+ {id:'s1',n:'1 vCPU / 1 GB RAM',v:1,cpu:'EPYC 7543',loc:'NL-AMS',kh:700,lo:.65,hi:1.20,p:2},
+ {id:'s2',n:'2 vCPU / 4 GB RAM',v:2,cpu:'EPYC 7763',loc:'DE-FRA',kh:1750,lo:1.70,hi:2.90,p:5,tag:'Популярный'},
+ {id:'s3',n:'4 vCPU / 6 GB RAM',v:4,cpu:'EPYC 7763',loc:'DE-FRA',kh:3100,lo:3.10,hi:5.00,p:8},
+ {id:'s4',n:'6 vCPU / 12 GB RAM',v:6,cpu:'EPYC 9354',loc:'FI-HEL',kh:6200,lo:6.50,hi:9.80,p:15,tag:'Выгодно'},
+ {id:'s5',n:'12 vCPU / 22 GB RAM',v:12,cpu:'EPYC 9554',loc:'FI-HEL',kh:13500,lo:14.5,hi:20.5,p:27.5}];
+const MD=[
+ {id:'pro',i:'★',n:'Cloud PRO',t:'Выгодно',d:'Комиссия сбора 0% вместо 15%.',p:19},
+ {id:'auto',i:'↻',n:'Автосбор',d:'Находки сразу идут на баланс, без кнопки «Забрать».',p:4.5},
+ {id:'dec',i:'🔓',n:'Дешифратор',d:'Автоматически расшифровывает ключи.',p:6},
+ {id:'turbo',i:'⚡',n:'Турбо-режим',d:'+25% к добыче всех серверов.',p:8}];
+const DN=[ // донат за Telegram Stars; цены дублируются в bot.py (там они главные)
+ {id:'p1',i:'💎',n:'Пакет «Старт»',d:'+5 T-clound сразу.',s:50},
+ {id:'p2',i:'💎',n:'Пакет «Профи»',d:'+30 T-clound сразу.',s:250,t:'Выгодно'},
+ {id:'x2',i:'⚡',n:'Ускорение ×2',d:'Добыча ×2 на 24 часа (суммируется).',s:100},
+ {id:'sv3',i:'🖥️',n:'Сервер 4 vCPU / 6 GB',d:'Игровой сервер: добыча 3.10–5.00 T-clound в сутки.',s:400}];
+const PK=[{s:'p1',n:'Пакет «Старт»',r:5,st:50,u:1},{s:'p2',n:'Пакет «Профи»',r:30,st:250,u:5}];
+const PRK={p1:5,p2:30,cp1:5,cp2:30},SVG={fs:'s3',sv3:'s3'},PROMO={START26:.5,MINER:.25};
+const RU='<span class="mu" style="font-size:.55em">T-clound</span>';
+const roll=()=>+(2.34+Math.random()*2.98).toFixed(2); // награда ключа 2.34–5.32
+let S={b:0,p:0,hid:0,own:{s0:1},mods:{},t:Date.now(),d:0,pr:[],log:[],ct:Date.now()+18e5,cv:roll(),th:'auto',sc:405,fc:0,ex:0,bx:0,fsb:0,dd:0,dg:0,fr:[],lang:'ru'},tab='home',sub='srv',k=0;
+try{Object.assign(S,JSON.parse(localStorage.getItem('cm4')||'{}'))}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f=(n,d=0)=>n.toLocaleString('ru',{maximumFractionDigits:d});
+const f4=n=>n.toFixed(4);
+const hx=n=>Array.from({length:n},()=>'0123456789abcdef'[Math.random()*16|0]).join('');
+const ALPH='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';const rndStr=n=>Array.from({length:n},()=>ALPH[Math.random()*ALPH.length|0]).join('');const ad=()=>'QU'+rndStr(6)+'…'+rndStr(4);
+const hms=ms=>{const s=Math.ceil(ms/1e3);return [s/3600|0,s/60%60|0,s%60].map(x=>String(x).padStart(2,'0')).join(':')};
+const cnt=()=>SV.reduce((a,s)=>a+(S.own[s.id]||0),0);
+const mul=()=>(S.mods.turbo?1.25:1)*(S.bx>Date.now()?2:1);
+const frm=()=>1+0.001*(S.fr?S.fr.length:0); // +0.10% к заработку с серверов за каждого приглашённого друга
+const pw=()=>SV.reduce((a,s)=>a+(S.own[s.id]||0)*s.kh,0)*mul();
+const fee=()=>S.mods.pro?0:.15;
+// суточный лимит: на каждые сутки (UTC) выпадает своя норма в диапазоне lo–hi, больше сервер не добудет
+const day=t=>Math.floor(t/864e5);
+const rnd=(d,i)=>{const x=Math.sin(d*12.9898+i*78.233)*43758.5453;return x-Math.floor(x)};
+const tgt=d=>SV.reduce((a,s,i)=>a+(S.own[s.id]||0)*(s.lo+(s.hi-s.lo)*rnd(d,i)),0)*mul()*frm();
+const range=()=>[SV.reduce((a,s)=>a+(S.own[s.id]||0)*s.lo,0)*mul()*frm(),SV.reduce((a,s)=>a+(S.own[s.id]||0)*s.hi,0)*mul()*frm()];
+function accrue(t0,t1){let t=Math.max(t0,t1-30*864e5),sum=0; // работает и офлайн, до 30 дней
+ while(t<t1){const d=day(t),end=Math.min(t1,(d+1)*864e5),T=tgt(d),got=S.dd==d?S.dg:0,a=Math.min(T*(end-t)/864e5,Math.max(0,T-got));
+  S.dd=d;S.dg=got+a;sum+=a;t=end}
+ return sum}
+const save=()=>{try{localStorage.setItem('cm4',JSON.stringify(S))}catch(e){}};
+const add=(t,a)=>{S.b=Math.round((S.b+a)*1e6)/1e6;S.log.unshift({t,a,ts:Date.now()});S.log.length=Math.min(S.log.length,40)};
+const jit=()=>pw()*(1+(Math.random()-.5)*.06);
+const H=Array.from({length:60},jit),SC=Array.from({length:8},()=>({a:ad(),v:0,ts:Date.now()})),CA=ad();
+S.p+=accrue(S.t,Date.now());S.t=Date.now(); // офлайн-добыча
+const link=()=>`https://t.me/${CONFIG.BOT}?startapp=ref_${U.id}`;
+
+const mq=matchMedia('(prefers-color-scheme: light)');
+function fit(){const r=document.documentElement.style,a=tg?.safeAreaInset||{},c=tg?.contentSafeAreaInset||{};
+ r.setProperty('--sat',(a.top||0)+(c.top||0)+'px');r.setProperty('--sab',(a.bottom||0)+(c.bottom||0)+'px');
+ r.setProperty('--vh',(tg?.viewportStableHeight||innerHeight)+'px')}
+function theme(){const t=S.th=='auto'?(mq.matches?'light':'dark'):S.th,c=t=='light'?'#F4F5F8':'#08090C';
+ document.documentElement.dataset.theme=t;try{tg?.setHeaderColor(c);tg?.setBackgroundColor(c);tg?.setBottomBarColor(c)}catch(e){}}
+['viewportChanged','safeAreaChanged','contentSafeAreaChanged'].forEach(e=>tg?.onEvent(e,fit));addEventListener('resize',fit);
+
+// язык интерфейса: RU — исходный текст, EN — перевод; текст на экране переводится после каждого обновления
+const EN={"Главная": "Home", "Серверы": "Servers", "Магазин": "Shop", "Друзья": "Friends", "Профиль": "Profile", "Тема": "Theme", "Игрок": "Player", "Популярный": "Popular", "Выгодно": "Best value", "Комиссия сбора 0% вместо 15%.": "Collection fee 0% instead of 15%.", "Автосбор": "Auto-collect", "Находки сразу идут на баланс, без кнопки «Забрать».": "Finds go straight to balance, no \"Collect\" button needed.", "Дешифратор": "Decryptor", "Автоматически расшифровывает ключи.": "Automatically decrypts keys.", "Турбо-режим": "Turbo mode", "+25% к добыче всех серверов.": "+25% mining for all servers.", "Пакет «Старт»": "Starter pack", "+5 T-clound сразу.": "+5 T-clound instantly.", "Пакет «Профи»": "Pro pack", "+30 T-clound сразу.": "+30 T-clound instantly.", "Ускорение ×2": "Speed ×2", "Добыча ×2 на 24 часа (суммируется).": "Mining ×2 for 24 hours (stacks).", "Сервер 4 vCPU / 6 GB": "Server 4 vCPU / 6 GB", "Игровой сервер: добыча 3.10–5.00 T-clound в сутки.": "Game server: mining 3.10–5.00 T-clound per day.", "Не хватает T-clound": "Not enough T-clound", "Сбор кластера": "Cluster collection", "Ключ расшифрован": "Key decrypted", "Сервер куплен": "Server purchased", "Модуль подключён": "Module connected", "Ежедневный бонус": "Daily bonus", "Такого кода нет": "No such code", "Код уже использован": "Code already used", "Ссылка скопирована": "Link copied", "Донаты работают с бэкендом: укажите CONFIG.API": "Donations need the backend: set CONFIG.API", "Оплата работает с бэкендом: укажите CONFIG.API": "Payments need the backend: set CONFIG.API", "Оплата не прошла": "Payment failed", "Это предложение уже использовано": "This offer has already been used", "Не удалось создать счёт": "Could not create invoice", "Пополнить": "Top up", "⭐ оплата внутри Telegram": "⭐ paid inside Telegram", "пока недоступно": "not available yet", "оплата в USDT": "paid in USDT", "Подробнее": "Details", "Выбрать": "Choose", "Другое количество": "Other amount", "Оплатить": "Pay", "Введите число от 1 до 1000": "Enter a number from 1 to 1000", "Оплатите счёт в Crypto Bot, T-clound придёт автоматически": "Pay the invoice in Crypto Bot, T-clound arrives automatically", "Пополнение T-clound": "T-clound top-up", "Покупка получена": "Purchase received", "Мощность": "Power", "Добыча в сутки": "Mining per day", "T-clound, лимит в сутки": "T-clound, daily limit", "Купить": "Buy", "Активно": "Active", "Подключить": "Connect", "Кластер": "Cluster", "Активен": "Active", "Забрать": "Collect", "Сегодня:": "Today:", "T-clound / сут": "T-clound / day", "Находок:": "Finds:", "Зашифрованный ключ": "Encrypted key", "Сканер адресов": "Address scanner", "Первый сервер · −50%": "First server · −50%", "Мои серверы": "My servers", "+ Добавить": "+ Add", "Скорость": "Speed", "Стартовый · бесплатно": "Starter · free", "Приглашайте друзей": "Invite friends", "Ваша ссылка": "Your link", "Копировать": "Copy", "Отправить приглашение в Telegram": "Send invite in Telegram", "Промокод": "Promo code", "Применить": "Apply", "Приглашённые": "Invited", "без username": "no username", "Баланс": "Balance", "Оформление": "Appearance", "Авто": "Auto", "Тёмн.": "Dark", "Светл.": "Light", "Язык интерфейса": "Interface language", "История операций": "Transaction history", "Готов": "Ready", "Свернуть": "Collapse", "Развернуть": "Expand", "Перевод": "Transfer", "ID получателя": "Recipient ID", "Сумма, T-clound": "Amount, T-clound", "Перевести": "Send", "Поиск…": "Searching…", "Поиск работает с бэкендом: укажите CONFIG.API": "Search needs the backend: set CONFIG.API", "Нельзя перевести самому себе": "You can't send to yourself", "Пользователь не найден: он должен открыть игру": "User not found: they need to open the game first", "Не удалось найти": "Lookup failed", "Переводы только внутри игры, без вывода. Лимит 20 T-clound в сутки.": "Transfers stay inside the game, no withdrawal. Limit 20 T-clound per day.", "Переводы работают с бэкендом: укажите CONFIG.API": "Transfers need the backend: set CONFIG.API", "Перевод отправлен": "Transfer sent", "Лимит переводов на сегодня": "Daily transfer limit reached", "Проверьте сумму и ID": "Check the amount and ID", "Не удалось отправить перевод": "Could not send the transfer", "Пользователь не найден": "User not found", "Перевод получен": "Transfer received", "Куплено": "Purchased", "Сервер добывает ограниченное число T-clound в сутки, в том числе офлайн; находки сканера выдают накопленное. Симуляция: адреса вымышлены.": "The server mines a limited amount of T-clound per day, including offline; scanner finds pay out the accumulated amount. Simulation: the addresses are fictional.", "Профиль и настройки": "Profile and settings", "Список адресов": "Address list", "адресов": "addresses", "Управлять": "Manage", "Проверен": "Checked", "Найден": "Found", "Зачислений пока нет": "No credits yet", "Сбор, бонусы и переводы появятся здесь": "Collections, bonuses and transfers will appear here", "T-clound к сбору": "T-clound to collect", "Сегодня": "Today", "Серверов": "Servers", "Находок": "Finds", "Комиссия": "Fee", "Cloud T-clound — виртуальный симулятор майнинга. Майнинг, серверы, хешрейт, доходность, баланс и начисления — игровая механика. Реального майнинга, добычи криптовалюты и денежных выплат нет.": "Cloud T-clound is a virtual mining simulator. Mining, servers, hashrate, yield, balance and credits are game mechanics. There is no real mining, no cryptocurrency extraction and no monetary payouts.", "T-clound — собственная внутриигровая единица.": "T-clound is the game's own in-game unit.", "Бонус за друзей": "Friends bonus", "+0.10% к заработку с серверов за каждого приглашённого друга": "+0.10% server earnings for each invited friend", "Покупка игрового предмета (один раз). T-clound — игровая валюта, вывод и обмен на реальные деньги не предусмотрены.": "One-time purchase of a game item. T-clound is in-game currency: no withdrawal or exchange for real money.", "Резервный канал": "Backup channel", "Поддержка": "Support"};
+const EN_SUB=[["Кластер PPS+", "PPS+ cluster"], ["Первый сервер", "First server"], ["Стартовый", "Starter"], ["бесплатно", "free"], ["Баланс", "Balance"], ["игровая валюта, вывод и обмен на реальные деньги не предусмотрены.", "in-game currency, no withdrawal or exchange for real money."], ["игровая валюта. Вывод и обмен на реальные деньги не предусмотрены.", "in-game currency. No withdrawal or exchange for real money."], ["игровая валюта", "in-game currency"], ["Покупка игрового предмета (один раз).", "Game item purchase (one time)."], ["Сервер добывает ограниченное число T-clound в сутки", "The server mines a limited amount of T-clound per day"], ["в том числе офлайн", "including offline"], ["находки сканера выдают накопленное", "scanner finds pay out the accumulated amount"], ["Симуляция: адреса вымышлены.", "Simulation: the addresses are made up."], ["офлайн", "offline"], ["Ускорение ×2 активно до", "Speed ×2 active until"], ["Открыть сейчас", "Open now"], ["Пополнение NFT пока недоступно.", "NFT top-up is not available yet."], ["У подарков и NFT есть реальная рыночная стоимость,", "Gifts and NFTs have real market value,"], ["и обмен их на игровую валюту сделает T-clound похожим на деньги.", "and exchanging them for in-game currency would make T-clound look like money."], ["Доступны Telegram Stars и Crypto Bot.", "Telegram Stars and Crypto Bot are available."], ["другое количество", "other amount"], ["Пока никого.", "No one yet."], ["Друг появится здесь, когда откроет игру по вашей ссылке.", "A friend will show up here once they open the game via your link."], ["Операций пока нет.", "No transactions yet."], ["Заберите находки на главной.", "Collect finds on the home screen."], ["Сколько T-clound купить?", "How many T-clound to buy?"], ["От 1 до 1000.", "From 1 to 1000."], ["доступно сейчас", "available now"], ["нажмите, чтобы расшифровать", "tap to decrypt"], [" зашифрован", " encrypted"], ["Куплен ×", "Bought ×"], ["куплено:", "bought:"], ["Серверов:", "Servers:"], ["серверов:", "servers:"], ["к сбору", "to collect"], ["комиссия", "fee"], ["в сутки", "per day"], ["Добавить", "Add"], ["Доступно:", "Available:"], ["Перевод игроку", "Transfer to"], ["Перевод от", "Transfer from"]];
+EN_SUB.sort((a,b)=>b[0].length-a[0].length);
+const EN_RX=[
+ [/^Сервер ([^А-Яа-яЁё].*)$/,m=>'Server '+m[1]],
+ [/^Модуль (.+)$/,m=>'Module '+m[1]],
+ [/^Промокод (.+)$/,m=>'Promo code '+m[1]],
+ [/^пик (.+)$/,m=>'peak '+m[1]],
+ [/^\+0\.10 T-clound, через (\d+) ч$/,m=>'+0.10 T-clound, in '+m[1]+' h'],
+ [/^(\d+) с$/,m=>m[1]+' s'],
+ [/^(\d+) м$/,m=>m[1]+' min']
+];
+function tEN(t){
+ if(EN[t])return EN[t];
+ for(const [rx,fn] of EN_RX){const m=t.match(rx);if(m)return fn(m)}
+ let r=t,hit=false;
+ for(const [a,b] of EN_SUB){if(r.includes(a)){r=r.split(a).join(b);hit=true}}
+ return hit?r:null;
+}
+const RU_TXT=new WeakMap();
+function L(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+ while(w.nextNode())nodes.push(w.currentNode);
+ for(const n of nodes){
+  const p=n.parentNode&&n.parentNode.tagName;if(p=='SCRIPT'||p=='STYLE')continue;
+  if(!RU_TXT.has(n)){if(!n.nodeValue.trim())continue;RU_TXT.set(n,n.nodeValue)}
+  const src=RU_TXT.get(n),t=src.trim(),en=S.lang=='en'&&t?tEN(t):null,out=en?src.replace(t,()=>en):src;
+  if(n.nodeValue!==out)n.nodeValue=out;
+ }
+ document.documentElement.lang=S.lang||'ru';
+ document.querySelectorAll('[aria-label]').forEach(el=>{el.dataset.ru??=el.getAttribute('aria-label');const v=(S.lang=='en'&&tEN(el.dataset.ru))||el.dataset.ru;if(el.getAttribute('aria-label')!==v)el.setAttribute('aria-label',v)});
+}
+function toast(m){const t=$('toast');t.textContent=m;L(t);t.classList.add('show');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('show'),2200)}
+function pay(p,t){if(S.b+1e-9<p){toast('Не хватает T-clound');return 0}add(t,-p);return 1}
+function claim(){const g=S.p*(1-fee());if(g<1e-4)return;S.p=0;add('Сбор кластера',g);save();render()}
+function decrypt(){if(Date.now()<S.ct)return;add('Ключ расшифрован',S.cv);S.cv=roll();S.ct=Date.now()+864e5;save();render()}
+function buyS(id){const s=SV.find(x=>x.id==id);if(!pay(s.p,'Сервер '+s.n))return;S.own[id]=(S.own[id]||0)+1;save();render();toast('Сервер куплен')}
+function buyM(id){const m=MD.find(x=>x.id==id);if(S.mods[id]||!pay(m.p,'Модуль '+m.n))return;S.mods[id]=1;save();render();toast('Модуль подключён')}
+function daily(){if(Date.now()-S.d<864e5)return;S.d=Date.now();add('Ежедневный бонус',.1);save();render()}
+function promo(){const c=$('pc').value.trim().toUpperCase();if(!PROMO[c])return toast('Такого кода нет');
+ if(S.pr.includes(c))return toast('Код уже использован');S.pr.push(c);add('Промокод '+c,PROMO[c]);save();render();toast('+'+PROMO[c]+' T-clound')}
+function copy(){navigator.clipboard?.writeText(link()).then(()=>toast('Ссылка скопирована'),()=>toast(link()))}
+function openLink(k){const u='https://t.me/'+(k=='channel'?CONFIG.CHANNEL:CONFIG.SUPPORT);tg?.openTelegramLink?tg.openTelegramLink(u):window.open(u)}
+function share(){const u='https://t.me/share/url?url='+encodeURIComponent(link())+'&text='+encodeURIComponent('Заходи в Cloud T-clound');tg?.openTelegramLink?tg.openTelegramLink(u):window.open(u)}
+const api=(p,b)=>fetch(CONFIG.API+p,{method:'POST',headers:{'Content-Type':'application/json','X-Init-Data':tg?.initData||''},body:JSON.stringify(b||{})}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+async function buyD(id){ // донат: счёт в Telegram Stars создаёт бэкенд
+ if(!CONFIG.API)return toast('Донаты работают с бэкендом: укажите CONFIG.API');
+ try{const {url}=await api('/api/invoice',{sku:id});tg.openInvoice(url,st=>{if(st=='paid')sync();else if(st=='failed')toast('Оплата не прошла')})}
+ catch(e){toast(e==409?'Это предложение уже использовано':'Не удалось создать счёт')}
+}
+function sheet(t,h){$('shT').textContent=t;$('shB').innerHTML=h;$('sh').hidden=false;L($('sh'))}
+function openHelp(){sheet('Virtual currency','<div class="cd sm">T-clound — собственная внутриигровая единица.</div><div class="cd sm" style="margin-top:8px">Cloud T-clound — виртуальный симулятор майнинга. Майнинг, серверы, хешрейт, доходность, баланс и начисления — игровая механика. Реального майнинга, добычи криптовалюты и денежных выплат нет.</div><div class="cd sm" style="margin-top:8px">Everything in this app is virtual currency (T-clound). It cannot be withdrawn or exchanged for real money.</div><div class="cd sm" style="margin-top:8px">Сервер добывает ограниченное число T-clound в сутки, в том числе офлайн; находки сканера выдают накопленное. Симуляция: адреса вымышлены.</div><div class="cd sm" style="margin-top:8px">Покупка игрового предмета (один раз). T-clound — игровая валюта, вывод и обмен на реальные деньги не предусмотрены.</div>')}
+function openTopup(){sheet('Пополнить',[['stars','Telegram Stars','⭐ оплата внутри Telegram'],['nft','NFT','пока недоступно'],['crypto','Crypto Bot','оплата в USDT']]
+ .map(([v,t,d])=>`<div class="cd sp"><div><b>${t}</b><div class="mu sm">${d}</div></div><button class="${v=='nft'?'gy':'bl'}" data-a="pm" data-v="${v}">${v=='nft'?'Подробнее':'Выбрать'}</button></div>`).join(''))}
+function payMethod(v){
+ if(v=='nft')return sheet('NFT',`<div class="cd mu sm">Пополнение NFT пока недоступно. У подарков и NFT есть реальная рыночная стоимость, и обмен их на игровую валюту сделает T-clound похожим на деньги. Доступны Telegram Stars и Crypto Bot.</div>`);
+ const st=v=='stars';
+ sheet(st?'Telegram Stars':'Crypto Bot',PK.map(p=>`<div class="cd sp"><div><b>${p.n}</b><div class="mu sm">+${p.r} T-clound</div></div><button class="bl" data-a="${st?'don':'cpay'}" data-v="${st?p.s:'c'+p.s}">${st?p.st+' ⭐':p.u+' USDT'}</button></div>`).join('')+
+  `<button class="bl" style="width:100%;margin-top:10px" data-a="custom" data-v="${st?'s':'c'}">Другое количество</button>`);
+}
+function customForm(k){ // k: 's' — Telegram Stars, 'c' — Crypto Bot
+ const st=k=='s';
+ sheet(st?'Telegram Stars · другое количество':'Crypto Bot · другое количество',`<div class="cd"><div class="mu sm">Сколько T-clound купить? От 1 до 1000.</div>
+  <input id="cn" type="number" inputmode="numeric" min="1" max="1000" step="1" value="10">
+  <div class="sp" style="margin-top:12px"><span class="mu sm">${st?'1 T-clound = 10 ⭐':'5 T-clound = 1 USDT'}</span><b id="cp"></b></div>
+  <button class="bl" style="width:100%;margin-top:12px" data-a="cbuy" data-v="${k}">Оплатить</button></div>`);
+ const upd=()=>{const n=+$('cn').value,ok=Number.isInteger(n)&&n>=1&&n<=1000;$('cp').textContent=!ok?'—':st?(n*10)+' ⭐':(n/5).toFixed(2)+' USDT'};
+ $('cn').oninput=upd;upd();
+}
+function customBuy(k){const n=+$('cn').value;
+ if(!(Number.isInteger(n)&&n>=1&&n<=1000))return toast('Введите число от 1 до 1000');
+ const sku='r'+k+n;k=='s'?buyD(sku):buyC(sku)}
+async function buyC(sku){ // Crypto Bot: счёт создаёт бэкенд, начисление после оплаты через /api/sync
+ if(!CONFIG.API)return toast('Оплата работает с бэкендом: укажите CONFIG.API');
+ try{const {url}=await api('/api/crypto/invoice',{sku});tg?.openLink?tg.openLink(url):window.open(url);toast('Оплатите счёт в Crypto Bot, T-clound придёт автоматически')}
+ catch(e){toast('Не удалось создать счёт')}
+}
+async function sync(){ // забрать начисления за оплаченные покупки
+ if(!CONFIG.API||!tg?.initData)return;
+ try{const {grants,friends,incoming}=await api('/api/sync');S.fr=friends||[];
+  grants.forEach(g=>{const d=DN.find(x=>x.id==g)||{};
+   if(PRK[g])add('Пополнение T-clound',PRK[g]);
+   else if(/^r[sc]\d+$/.test(g))add('Пополнение T-clound',+g.slice(2));
+   else if(g=='x2')S.bx=Math.max(Date.now(),S.bx||0)+864e5;
+   else if(g=='dc'){S.ct=0;decrypt()}
+   else if(SVG[g]){S.own[SVG[g]]=(S.own[SVG[g]]||0)+1;if(g=='fs')S.fsb=1}});
+  (incoming||[]).forEach(x=>add('Перевод от '+(x.name||'игрока'),+x.amount));
+  const n=grants.length+(incoming||[]).length;if(n){save();toast(grants.length?'Покупка получена':'Перевод получен')}if(n||tab=='fr')render()}catch(e){}
+}
+// переводы игрокам по ID: ник и аватарка видны до отправки; баланс списывается только после ответа сервера
+let TR=null,TN=0,TT=null;
+const pcard=r=>`<div class="hr" style="border:0"><div class="av">${r.photo?`<img src="${esc(r.photo)}" alt="">`:esc((r.name||'?')[0])}</div><div class="in"><b>${esc(r.name||'Игрок')}</b>${r.username?`<div class="mu sm">@${esc(r.username)}</div>`:''}<div class="mu sm mo">ID ${esc(r.id)}</div></div></div>`;
+function setPP(h){const e=$('tpp');if(!e)return;e.innerHTML=h;L(e)}
+function tAmt(){const a=+$('tamt')?.value;return Number.isFinite(a)&&a>=0.01&&a<=20&&Math.abs(a*1e4-Math.round(a*1e4))<1e-6?Math.round(a*1e4)/1e4:0}
+function updSend(){const b=$('tgo');if(b)b.disabled=!(TR&&tAmt()&&tAmt()<=S.b+1e-9)}
+async function lookupTo(){
+ const my=++TN,id=($('tid')?.value||'').trim();TR=null;updSend();
+ if(!id)return setPP('');
+ if(!CONFIG.API||!tg?.initData)return setPP('<span class="mu sm">Поиск работает с бэкендом: укажите CONFIG.API</span>');
+ if(id==U.id)return setPP('<span class="mu sm">Нельзя перевести самому себе</span>');
+ setPP('<span class="mu sm">Поиск…</span>');
+ let r=null;try{r=await api('/api/lookup',{id})}catch(e){}
+ if(my!==TN)return;
+ if(!r)return setPP('<span class="mu sm">Не удалось найти</span>');
+ if(r.found){TR=r;setPP(pcard(r))}else setPP('<span class="mu sm">Пользователь не найден: он должен открыть игру</span>');
+ updSend();
+}
+function openTransfer(){
+ TR=null;
+ sheet('Перевод',`<div class="cd"><div class="mu sm">ID получателя</div>
+  <input id="tid" type="number" inputmode="numeric" placeholder="например 123456789">
+  <div id="tpp" style="margin-top:10px"></div>
+  <div class="mu sm" style="margin-top:12px">Сумма, T-clound</div>
+  <input id="tamt" type="number" inputmode="decimal" min="0.01" max="20" step="0.01" placeholder="0.00">
+  <div class="sp" style="margin-top:12px"><span class="mu sm">Доступно: <span id="tav"></span></span><button class="bl" id="tgo" data-a="tsend" disabled>Перевести</button></div>
+  <div class="mu sm" style="margin-top:10px">Переводы только внутри игры, без вывода. Лимит 20 T-clound в сутки.</div></div>`);
+ $('tav').textContent=f4(S.b)+' T-clound';
+ $('tid').oninput=()=>{clearTimeout(TT);TT=setTimeout(lookupTo,400)};
+ $('tamt').oninput=updSend;
+}
+async function sendTransfer(){
+ const a=tAmt();
+ if(!CONFIG.API||!tg?.initData)return toast('Переводы работают с бэкендом: укажите CONFIG.API');
+ if(!TR||!a)return;
+ if(a>S.b+1e-9)return toast('Не хватает T-clound');
+ try{await api('/api/transfer',{to:TR.id,amount:a});add('Перевод игроку '+(TR.name||TR.id),-a);save();$('sh').hidden=true;render();toast('Перевод отправлен')}
+ catch(e){toast(typeof e!=='number'?'Не удалось отправить перевод':e==429?'Лимит переводов на сегодня':e==404?'Пользователь не найден':e==400?'Проверьте сумму и ID':'Не удалось отправить перевод')}
+}
+function setLang(l){S.lang=l;save();render()}
+function go(t){tab=t;if(t=='fr')sync();document.body.className=t;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==t));render();scrollTo(0,0)}
+
+const srow=s=>{const m=mul()*frm();return `<div class="cd"><div class="sp"><b class="h3">${s.n}</b>${s.tag?`<span class="tag b">${s.tag}</span>`:''}</div>
+ <div class="mo mu">${s.cpu} · ${s.loc} · куплено: ${S.own[s.id]||0}</div>
+ <div class="g"><div>Мощность<b>${f(s.kh)} kkey/s</b></div><div>Добыча в сутки<b class="gr">~${f(s.lo*m,2)}–${f(s.hi*m,2)}</b><small>T-clound, лимит в сутки</small></div></div>
+ <div class="sp"><b class="pr">${f(s.p,2)} T-clound</b><button class="${S.own[s.id]?'w bought':'w'}" data-a="bs" data-v="${s.id}" ${S.own[s.id]?'disabled':''}>${S.own[s.id]?'Куплено':'Купить'}</button></div></div>`};
+const mrow=m=>`<div class="cd sp" style="align-items:flex-start;gap:12px"><span class="ic">${m.i}</span><div class="in"><div class="sp"><b class="h3">${m.n}</b>${m.t?`<span class="tag b">${m.t}</span>`:''}</div>
+ <div class="mu sm" style="margin:4px 0 10px">${m.d}</div><div class="sp"><b class="pr">${f(m.p,2)} T-clound</b>${S.mods[m.id]?'<span class="tag">Активно</span>':`<button class="bl" data-a="bm" data-v="${m.id}">Подключить</button>`}</div></div></div>`;
+const drow=d=>`<div class="cd sp" style="align-items:flex-start;gap:12px"><span class="ic a">${d.i}</span><div class="in"><div class="sp"><b class="h3">${d.n}</b>${d.t?`<span class="tag b">${d.t}</span>`:''}</div>
+ <div class="mu sm" style="margin:4px 0 10px">${d.d}</div><div class="sp"><b class="pr">${d.s} ⭐</b><button class="bl" data-a="don" data-v="${d.id}">Купить</button></div></div></div>`;
+const donate=()=>`<div class="cd mu sm">Донат — покупка игровых предметов за Telegram Stars. T-clound — игровая валюта: вывод и обмен на реальные деньги не предусмотрены, дохода в реальной валюте нет.</div>`+DN.map(drow).join('')+
+ (S.bx>Date.now()?`<p class="mu sm">Ускорение ×2 активно до ${new Date(S.bx).toLocaleString('ru',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}</p>`:'');
+
+function render(){
+ const m=$('app');
+ if(tab=='home'){
+  const v=SV.reduce((a,s)=>a+(S.own[s.id]||0)*s.v,0);
+  m.innerHTML=`<h2>Главная</h2><section class="cd sp"><div><span class="mu sm">Баланс</span><b class="big"><span class="bal"></span> ${RU}</b></div><button class="bl" data-a="topup">Пополнить</button></section>
+   <section class="cd">
+    <div class="sp"><span class="sp" style="justify-content:flex-start;gap:8px"><b class="h3">Кластер PPS+</b><span class="tag">Активен</span>${S.bx>Date.now()?'<span class="tag b">×2</span>':''}</span><b class="spd" id="pw"></b></div>
+    <div class="cfg"><span>vCPU <b>${f(v,2)}</b></span><span>Серверов <b>${cnt()}</b></span><span>Находок <b id="fc"></b></span><span>Комиссия <b>${Math.round(fee()*100)}%</b></span></div>
+    <div class="chart"><div class="plot"><svg viewBox="0 0 300 96" preserveAspectRatio="none"><polyline id="ch" fill="none" stroke="#C9CBD2" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><i class="cdot" id="cdot"></i></div></div>
+    <div class="sp" style="align-items:flex-end"><div><b class="big" id="pd"></b><div class="mo mu2" style="margin-top:4px">Сегодня <span id="dg"></span> · <span id="dy"></span> в сутки</div></div><button class="gy s" id="cb" data-a="claim">Забрать</button></div>
+   </section>
+   <section class="note"><span class="note-ic">↓</span><div class="in"><b class="note-t" id="nt"></b><div class="mu2 sm" id="nd"></div></div><b class="gr" id="nv"></b></section>
+   <section class="cd am" data-a="dec"><div class="sp"><span class="ic a">🔒</span><div class="in"><b>Зашифрованный ключ</b><div class="mo mu" id="cs"></div></div>
+   <div style="text-align:right"><b class="am2" id="cr"></b><div class="mo mu" id="ct"></div></div></div>
+   <button class="bl" id="dcb" data-a="don" data-v="dc" style="width:100%;margin-top:10px">Открыть сейчас · 145 ⭐</button></section>
+   <section class="cd"><div class="sp"><div><b class="h3">Список адресов</b><div class="mu sm"><span id="scn"></span> адресов</div></div><button class="bl s" data-a="ex" id="exb"></button></div>
+   <div id="sc" style="margin-top:8px"></div></section>`+
+   (S.fsb?'':`<section class="cd"><div class="sp"><b class="h3">Первый сервер · −50%</b><span class="tag b">−50%</span></div>
+   <div class="mo mu">EPYC 7763 · DE-FRA · 4 vCPU / 6 GB RAM</div><div class="g"><div>Мощность<b>3 100 kkey/s</b></div><div>Добыча в сутки<b class="gr">~3.10–5.00 T-clound</b></div></div>
+   <div class="sp"><span><b class="pr">200 ⭐</b> <s class="mu sm">400</s></span><button class="w" data-a="don" data-v="fs">Купить</button></div>
+   </section>`);
+ 
+}else if(tab=='my'){
+  const [lo,hi]=range();
+  m.innerHTML=`<div class="sp" style="margin-top:12px"><h2 style="margin:0">Мои серверы</h2><button class="w" data-a="go" data-v="shop">+ Добавить</button></div>
+   <div class="cd g" style="grid-template-columns:repeat(3,1fr);text-align:center"><div>kkey/s<b>${f(pw())}</b></div><div>T-clound в сутки<b class="gr">~${f(lo,2)}–${f(hi,2)}</b></div><div>комиссия<b>${Math.round(fee()*100)}%</b></div></div>`+
+   SV.filter(s=>S.own[s.id]).map(s=>`<div class="cd"><div class="sp"><b class="h3">${s.n}</b><span class="tag b">${s.p?'Куплен ×'+S.own[s.id]:'Стартовый · бесплатно'}</span></div>
+   <div class="mo mu">${s.cpu} · ${s.loc}</div><div class="g"><div>Скорость<b>${f(s.kh*S.own[s.id])} kkey/s</b></div><div>Добыча в сутки<b class="gr">~${f(s.lo*S.own[s.id]*mul()*frm(),2)}–${f(s.hi*S.own[s.id]*mul()*frm(),2)}</b></div></div></div>`).join('');
+ }else if(tab=='shop'){
+  m.innerHTML=`<h2>Магазин</h2>`+SV.filter(s=>s.p).map(srow).join('');
+ }else if(tab=='fr'){
+  const left=Math.max(0,864e5-(Date.now()-S.d));
+  m.innerHTML=`<h2>Приглашайте друзей</h2><div class="cd"><div class="mu sm">Ваша ссылка</div>
+   <div class="sp" style="margin:8px 0"><div class="lk"><code class="mo">${link()}</code></div><button class="gy" data-a="copy">Копировать</button></div>
+   <button class="bl" style="width:100%" data-a="share">Отправить приглашение в Telegram</button></div>
+   <div class="cd"><div class="sp"><div><b class="h3">Бонус за друзей</b><div class="mu sm">+0.10% к заработку с серверов за каждого приглашённого друга</div></div><b class="gr">+${(S.fr.length*0.1).toFixed(2)}%</b></div></div>
+   <div class="cd"><div class="sp"><div><b>Ежедневный бонус</b><div class="mu sm">+0.10 T-clound${left?`, через ${Math.ceil(left/36e5)} ч`:', доступно сейчас'}</div></div>
+   <button class="w" data-a="daily" ${left?'disabled':''}>Забрать</button></div>
+   <div class="sp" style="margin-top:14px;align-items:flex-end"><div class="in"><b>Промокод</b><input id="pc" placeholder="START26"></div><button class="w" data-a="promo">Применить</button></div></div>
+   <h2>Приглашённые <span class="mu sm">${S.fr.length}</span></h2>`+(S.fr.length?S.fr.map(x=>`<div class="hr"><div class="av">${x.photo?`<img src="${esc(x.photo)}" alt="">`:esc((x.name||'?')[0])}</div><div class="in"><b>${esc(x.name||'Игрок')}</b><div class="mu sm">${x.username?'@'+esc(x.username):'без username'}</div></div><span class="mu sm">${new Date(x.ts*1000).toLocaleDateString('ru',{day:'numeric',month:'numeric'})}</span></div>`).join(''):'<p class="mu sm">Пока никого. Друг появится здесь, когда откроет игру по вашей ссылке.</p>');
+ }else{
+  m.innerHTML=`<h2>Профиль и настройки</h2><div class="hr" style="border:0"><div class="av">${U.photo_url?`<img src="${esc(U.photo_url)}" alt="">`:esc(UN[0])}</div><div class="in"><b>${esc(UN)}</b>${UH?`<div class="mu sm">${esc(UH)}</div>`:''}<div class="mu sm mo">ID ${U.id?U.id:'—'}</div></div><button class="rd" data-a="help" aria-label="Info" style="margin-left:auto">?</button></div>
+   <div class="cd"><div class="sp"><div><div class="mu sm">Баланс</div><b class="big"><span class="bal"></span> ${RU}</b></div><button class="bl" data-a="topup">Пополнить</button></div></div>
+   <button class="bl" data-a="transfer" style="width:100%;margin-top:10px">Перевод</button>
+   <div class="cd sp"><span>Оформление</span><div class="seg" style="margin:0;width:min(210px,60%)">${[['auto','Авто'],['dark','Тёмн.'],['light','Светл.']].map(([a,t])=>`<button data-a="th" data-v="${a}" class="${S.th==a?'on':''}">${t}</button>`).join('')}</div></div>
+   <div class="cd sp"><div><span>Язык интерфейса</span><div class="mu sm">Русский/English</div></div><div class="seg" style="margin:0;width:min(150px,45%)">${[['ru','RU'],['en','EN']].map(([a,t])=>`<button data-a="lang" data-v="${a}" class="${S.lang==a?'on':''}">${t}</button>`).join('')}</div></div>
+   <section class="cd" style="padding:2px 14px">
+ <div class="hr lnk" data-a="link" data-v="channel"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><g transform="translate(12 12) scale(.62) translate(-12 -12)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></g></svg></span><div class="in"><b class="h3">Резервный канал</b><div class="mu sm">@TClound</div></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></div>
+ <div class="hr lnk" data-a="link" data-v="support" style="border-bottom:0"><span class="ic sup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div class="in"><b class="h3">Поддержка</b></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></div>
+</section>
+<h2>История операций <span class="mu sm">${S.log.length}</span></h2>`+(S.log.length?S.log.map(l=>`<div class="hi"><span class="ic ${l.a>0?'g2':''}">${l.a>0?'↓':'↑'}</span><div class="in">${esc(l.t)}
+   <div class="mu sm">${new Date(l.ts).toLocaleString('ru',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}</div></div>
+   <b class="${l.a>0?'gr':''}">${l.a>0?'+':'−'}${f(Math.abs(l.a),Math.abs(l.a)<1?6:2)} T-clound</b></div>`).join(''):'<p class="mu">Операций пока нет. Заберите находки на главной.</p>')+'<p class="mu sm" style="text-align:center;margin-top:20px">Cloud-T v11.1</p>';
+ }
+ live();
+}
+function live(){
+ document.querySelectorAll('.bal').forEach(e=>e.textContent=f4(S.b));
+ if(tab!='home'){L(document.body);return}
+ const left=S.ct-Date.now(),g=S.p*(1-fee()),d=day(Date.now()),T=tgt(d),got=S.dd==d?S.dg:0,[lo,hi]=range();
+ const base=pw()||1,ys=H.map(v=>Math.max(8,Math.min(88,48-(v-base)/base*500)));
+ $('pw').textContent=f(H[H.length-1])+' kkey/s';
+ $('ch').setAttribute('points',ys.map((y,i)=>`${(i*300/59).toFixed(1)},${y.toFixed(1)}`).join(' '));
+ $('cdot').style.top=`calc(${(ys[59]/96*100).toFixed(2)}% - 4px)`;
+ $('pd').textContent=g.toFixed(6);$('cb').disabled=g<1e-4;
+ $('dg').textContent=f4(got)+' / '+f4(T);$('dy').textContent=f(lo,2)+'–'+f(hi,2);
+ $('fc').textContent=f(S.fc);
+ const last=S.log.find(x=>x.a>0);
+ $('nt').textContent=last?last.t:'Зачислений пока нет';
+ $('nd').textContent=last?new Date(last.ts).toLocaleString('ru',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'Сбор, бонусы и переводы появятся здесь';
+ $('nv').textContent=last?'+'+last.a.toFixed(6)+' T-clound':'—';
+ $('cr').textContent='+'+f(S.cv,2)+' T-clound';$('ct').textContent=left>0?hms(left):'Готов';
+ $('cs').textContent=CA+(left>0?' · зашифрован':' · нажмите, чтобы расшифровать');$('dcb').style.display=left>0?'':'none';
+ $('scn').textContent=S.sc;$('exb').textContent=S.ex?'Свернуть':'Управлять';
+ $('sc').innerHTML=SC.slice(0,S.ex?8:4).map(r=>{const a=Math.round((Date.now()-r.ts)/1e3);
+  return `<div class="ar"><span class="mo">${r.v?'<i class="dot"></i>':''}${r.a}</span><span class="ar-r">${r.v?`<span class="mu sm">${a<60?a+' с':(a/60|0)+' м'}</span><b class="gr">+${r.v.toFixed(6)}</b><span class="tag">Найден</span>`:'<span class="mu sm">0.00</span><span class="tag n">Проверен</span>'}</span></div>`}).join('');
+ L(document.body);
+}
+$('sh').onclick=e=>{const b=e.target.closest('[data-a]');
+ if(e.target.id=='sh'||b?.dataset.a=='close'){$('sh').hidden=true;return}
+ if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a=='pm')return payMethod(v);
+ if(a=='custom')return customForm(v);
+ if(a=='tsend')return sendTransfer();
+ $('sh').hidden=true;
+ ({don:()=>buyD(v),cpay:()=>buyC(v),cbuy:()=>customBuy(v)})[a]?.()};
+$('app').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const v=b.dataset.v;
+ ({claim,dec:decrypt,daily,promo,copy,share,go:()=>go(v),topup:openTopup,transfer:openTransfer,help:openHelp,link:()=>openLink(v),ex:()=>{S.ex=S.ex?0:1;live()},sub:()=>{sub=v;render()},
+  bs:()=>buyS(v),bm:()=>buyM(v),don:()=>buyD(v),th:()=>{S.th=v;theme();save();render()},lang:()=>setLang(v)})[b.dataset.a]?.()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+$('sv').onclick=()=>go('me');
+$('th').onclick=()=>{S.th={auto:'dark',dark:'light',light:'auto'}[S.th];theme();save();if(tab=='me')render()};
+mq.onchange=theme;
+setInterval(()=>{k++;const now=Date.now();S.hid+=accrue(S.t,now);S.t=now;
+ if(S.mods.dec&&now>=S.ct)decrypt();
+ H.push(jit());H.shift();
+ if(k%2==0){const v=Math.random()<.1?S.hid:0;if(v>0){S.p+=v;S.hid=0;S.fc++}
+  S.sc+=Math.max(1,Math.round(pw()/350));SC.unshift({a:ad(),v,ts:now});SC.length=Math.min(SC.length,8)}
+ if(S.mods.auto){S.b=Math.round((S.b+S.p*(1-fee()))*1e6)/1e6;S.p=0}
+ if(k%5==0)save();live()},1000);
+addEventListener('pagehide',save);
+fit();theme();render();sync();addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+</script></body></html>
