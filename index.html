@@ -215,14 +215,18 @@ function customForm(k){ // k: 's' — Telegram Stars, 'c' — Crypto Bot
  const upd=()=>{const n=+$('cn').value,ok=Number.isInteger(n)&&n>=1&&n<=1000;$('cp').textContent=!ok?'—':st?(n*25)+' ⭐':(n/5).toFixed(2)+' USDT'};
  $('cn').oninput=upd;upd();
 }
+const WALLET_TON='UQBkhbwB6HN50Vds5MU2gBaX9p-EnB7Ok3xdIIXC12Wa3-4U';
 function customBuy(k){const n=+$('cn').value;
  if(!(Number.isInteger(n)&&n>=1&&n<=1000))return toast('Введите число от 1 до 1000');
- const sku='r'+k+n;k=='s'?buyD(sku):buyC(sku)}
-async function buyC(sku){ // Crypto Bot: счёт создаёт бэкенд, начисление после оплаты через /api/sync
- if(!CONFIG.API)return toast('Оплата работает с бэкендом: укажите CONFIG.API');
- try{const {url}=await api('/api/crypto/invoice',{sku});tg?.openLink?tg.openLink(url):window.open(url);toast('Оплатите счёт в Crypto Bot, T-clound придёт автоматически')}
- catch(e){toast('Не удалось создать счёт')}
+ if(k=='s')return buyD('rs'+n);
+ const usdt=(n/5).toFixed(2);
+ sheet('Перевод USDT · TON',`<div class="cd"><div class="mu sm">Переведите точную сумму в сети TON (USDT Jetton).</div>
+  <div class="sp" style="margin:12px 0"><b class="h3">${usdt} USDT</b><span class="tag b">${n} T-clound</span></div>
+  <div class="mu sm">Адрес кошелька</div><div class="lk" style="margin-top:6px"><code class="mo" style="white-space:normal;overflow-wrap:anywhere">${WALLET_TON}</code></div>
+  <button class="bl" style="width:100%;margin-top:10px" data-a="walletcopy">Скопировать адрес</button>
+  <div class="mu sm" style="margin-top:12px">Важно: выберите именно сеть TON и отправьте ровно указанную сумму. После перевода пришлите хеш транзакции и свой Telegram ID в поддержку @TCloundSupport. Зачисление выполняется вручную после проверки.</div></div>`);
 }
+async function copyWallet(){try{await navigator.clipboard.writeText(WALLET_TON);toast('Адрес скопирован')}catch(e){toast('Не удалось скопировать адрес')}}
 async function sync(){ // забрать начисления за оплаченные покупки
  if(!CONFIG.API||!tg?.initData)return;
  try{const {grants,friends,incoming}=await api('/api/sync');S.fr=friends||[];
@@ -371,6 +375,7 @@ $('sh').onclick=e=>{const b=e.target.closest('[data-a]');
  if(!b)return;const a=b.dataset.a,v=b.dataset.v;
  if(a=='pm')return payMethod(v);
  if(a=='custom')return customForm(v);
+ if(a=='walletcopy')return copyWallet();
  if(a=='tsend')return sendTransfer();
  $('sh').hidden=true;
  ({don:()=>buyD(v),cpay:()=>buyC(v),cbuy:()=>customBuy(v)})[a]?.()};
