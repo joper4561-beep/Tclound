@@ -386,7 +386,7 @@ function render(){
  }else{
   m.innerHTML=`<h2>Профиль и настройки</h2><div class="hr" style="border:0"><div class="av">${U.photo_url?`<img src="${esc(U.photo_url)}" alt="">`:esc(UN[0])}</div><div class="in"><b>${esc(UN)}</b>${UH?`<div class="mu sm">${esc(UH)}</div>`:''}<div class="mu sm mo">ID ${U.id?U.id:'—'}</div></div><button class="rd" data-a="help" aria-label="Info" style="margin-left:auto">?</button></div>
    <div class="cd"><div class="sp"><div><div class="mu sm">Баланс</div><b class="big"><span class="bal"></span> ${RU}</b></div><button class="bl" data-a="topup">Пополнить</button></div></div>
-   <button class="bl" data-a="transfer" style="width:100%;margin-top:10px">Перевод</button>
+   
    <div class="cd sp"><span>Оформление</span><div class="seg" style="margin:0;width:min(210px,60%)">${[['auto','Авто'],['dark','Тёмн.'],['light','Светл.']].map(([a,t])=>`<button data-a="th" data-v="${a}" class="${S.th==a?'on':''}">${t}</button>`).join('')}</div></div>
    <div class="cd sp"><div><span>Язык интерфейса</span><div class="mu sm">Русский/English</div></div><div class="seg" style="margin:0;width:min(150px,45%)">${[['ru','RU'],['en','EN']].map(([a,t])=>`<button data-a="lang" data-v="${a}" class="${S.lang==a?'on':''}">${t}</button>`).join('')}</div></div>
    <section class="cd" style="padding:2px 14px">
