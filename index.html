@@ -254,10 +254,10 @@ function openHelp(){
  const body=items.map(x=>'<div class="cd sm" style="margin-top:8px"><b>'+x[0]+'</b><div class="mu sm" style="margin-top:5px">'+x[1]+'</div></div>').join('');
  sheet(en?'FAQ and Rules':'FAQ и правила',body+'<div class="cd sm" style="margin-top:8px"><b>'+(en?'Official Telegram documents':'Официальные документы Telegram')+'</b><div style="margin-top:6px"><a href="https://telegram.org/tos/bot-developers" target="_blank" rel="noopener">Bot Developer Terms</a><br><a href="https://telegram.org/tos/mini-apps" target="_blank" rel="noopener">Mini Apps Terms</a><br><a href="https://telegram.org/tos/stars" target="_blank" rel="noopener">Telegram Stars Terms</a></div></div>');
 }
-function openTopup(){sheet('Пополнить',[['stars','Telegram Stars','⭐ цифровые покупки внутри Telegram'],['nft','NFT','Для приобретения NFT и уточнения условий покупки обратитесь в нашу службу поддержки: @TCloundSupport.']]
+function openTopup(){sheet('Пополнить',[['stars','Telegram Stars','⭐ цифровые покупки внутри Telegram'],['gifts','Подарки 🎁','Пополнение через Telegram-подарки. Для уточнения условий и зачисления напишите в поддержку: @TCloundSupport.'],['nft','NFT','Для приобретения NFT и уточнения условий покупки обратитесь в нашу службу поддержки: @TCloundSupport.']]
  .map(([v,t,d])=>'<div class="cd sp"><div><b>'+t+'</b>'+(d?'<div class="mu sm">'+d+'</div>':'')+'</div><button class="bl" data-a="pm" data-v="'+v+'">Выбрать</button></div>').join(''))}
 function payMethod(v){
- if(v=='nft'){$('sh').hidden=true;return openLink('support')}
+ if(v=='nft'||v=='gifts'){$('sh').hidden=true;return openLink('support')}
  if(v!=='stars')return toast('Цифровые покупки внутри Telegram доступны только за Telegram Stars');
  sheet('Telegram Stars',
   '<button class="bl" style="width:100%;margin-top:10px" data-a="custom" data-v="s">Другое количество</button>');
