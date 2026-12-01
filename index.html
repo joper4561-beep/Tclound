@@ -335,7 +335,7 @@ function go(t,direction){try{const order=['home','my','shop','fr','me'],from=ord
 const srow=s=>{const m=mul()*frm();return `<div class="cd"><div class="sp"><b class="h3">${s.n}</b>${s.tag?`<span class="tag b">${s.tag}</span>`:''}</div>
  <div class="mo mu">${s.cpu} · ${s.loc} · куплено: ${S.own[s.id]||0}</div>
  <div class="g"><div>Мощность<b>${f(s.kh)} kkey/s</b></div><div>Добыча в сутки<b class="gr">~${f(s.lo*m,2)}–${f(s.hi*m,2)}</b><small>T-clound, лимит в сутки</small></div></div>
- <div class="sp"><b class="pr">${f(s.p,2)} T-clound</b><button class="${S.own[s.id]?'w bought':'w'}" data-a="bs" data-v="${s.id}" ${S.own[s.id]?'disabled':''}>${S.own[s.id]?'Куплено':'Купить'}</button></div></div>`};
+ <div class="sp"><b class="pr">${f(s.p,2)} T-clound</b><button class="${S.own[s.id]?'w bought':'w'}" data-a="bs" data-v="${s.id}" ${S.own[s.id]?'disabled':''}>${S.own[s.id]?'Арендовано':'Арендовать'}</button></div></div>`};
 const mrow=m=>`<div class="cd sp" style="align-items:flex-start;gap:12px"><span class="ic">${m.i}</span><div class="in"><div class="sp"><b class="h3">${m.n}</b>${m.t?`<span class="tag b">${m.t}</span>`:''}</div>
  <div class="mu sm" style="margin:4px 0 10px">${m.d}</div><div class="sp"><b class="pr">${f(m.p,2)} T-clound</b>${S.mods[m.id]?'<span class="tag">Активно</span>':`<button class="bl" data-a="bm" data-v="${m.id}">Подключить</button>`}</div></div></div>`;
 const drow=d=>`<div class="cd sp" style="align-items:flex-start;gap:12px"><span class="ic a">${d.i}</span><div class="in"><div class="sp"><b class="h3">${d.n}</b>${d.t?`<span class="tag b">${d.t}</span>`:''}</div>
