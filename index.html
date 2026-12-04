@@ -231,6 +231,9 @@ function share(){const u='https://t.me/share/url?url='+encodeURIComponent(link()
 const api=(p,b)=>fetch(CONFIG.API+p,{method:'POST',headers:{'Content-Type':'application/json','X-Init-Data':tg?.initData||''},body:JSON.stringify(b||{})}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 function buyD(){toast('Оплаты Telegram Stars отключены')}
 function sheet(t,h){$('shT').textContent=t;$('shB').innerHTML=h;$('sh').hidden=false;L($('sh'))}
+function openWithdraw(){
+ sheet('Вывод','<div class="cd"><b>Вывод недоступен до 27 декабря 2026 года.</b><div class="mu sm" style="margin-top:6px">До указанной даты функция вывода Ton закрыта.</div></div>');
+}
 const TON_WALLET='UQC7gYLOThfiz3elbgKEw818iDAM86JGj-eXiyDmuOp3GR2f';
 function copyTonAddress(){
  const done=()=>toast('TON-адрес скопирован');
@@ -382,6 +385,9 @@ function render(){
  }else{
   m.innerHTML=`<h2>Профиль и настройки</h2><div class="hr" style="border:0"><div class="av">${U.photo_url?`<img src="${esc(U.photo_url)}" alt="">`:esc(UN[0])}</div><div class="in"><b>${esc(UN)}</b>${UH?`<div class="mu sm">${esc(UH)}</div>`:''}<div class="mu sm mo">ID ${U.id?U.id:'—'}</div></div><button class="rd" data-a="help" aria-label="Info" style="margin-left:auto">?</button></div>
    <div class="cd"><div class="sp"><div><div class="mu sm">Баланс</div><b class="big"><span class="bal"></span> ${RU}</b></div><button class="bl" data-a="topup">Пополнить</button></div></div>
+   <section class="cd">
+    <div class="sp"><div><b class="h3">Вывод</b><div class="mu sm" style="margin-top:4px">Вывод недоступен до 27 декабря 2026 года</div></div><button class="bl" data-a="withdraw">Вывод</button></div>
+   </section>
    
    <div class="cd sp"><span>Оформление</span><div class="seg" style="margin:0;width:min(210px,60%)">${[['auto','Авто'],['dark','Тёмн.'],['light','Светл.']].map(([a,t])=>`<button data-a="th" data-v="${a}" class="${S.th==a?'on':''}">${t}</button>`).join('')}</div></div>
    <div class="cd sp"><div><span>Язык интерфейса</span><div class="mu sm">Русский/English</div></div><div class="seg" style="margin:0;width:min(150px,45%)">${[['ru','RU'],['en','EN']].map(([a,t])=>`<button data-a="lang" data-v="${a}" class="${S.lang==a?'on':''}">${t}</button>`).join('')}</div></div>
@@ -428,7 +434,7 @@ $('sh').onclick=e=>{const b=e.target.closest('[data-a]');
  $('sh').hidden=true;
  ({don:()=>buyD(v),cpay:()=>buyC(v),cbuy:()=>customBuy(v)})[a]?.()};
 $('app').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const v=b.dataset.v;
- ({claim,dec:decrypt,daily,promo,copy,share,go:()=>go(v),topup:openTopup,transfer:openTransfer,help:openHelp,link:()=>openLink(v),ex:()=>{S.ex=S.ex?0:1;live()},sub:()=>{sub=v;render()},
+ ({claim,dec:decrypt,daily,promo,copy,share,go:()=>go(v),topup:openTopup,withdraw:openWithdraw,transfer:openTransfer,help:openHelp,link:()=>openLink(v),ex:()=>{S.ex=S.ex?0:1;live()},sub:()=>{sub=v;render()},
   bs:()=>buyS(v),bm:()=>buyM(v),don:()=>buyD(v),th:()=>{S.th=v;theme();save();render()},lang:()=>setLang(v)})[b.dataset.a]?.()};
 let swipeStart=null;
 $('app').addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button,input,textarea,select,a,[data-a]')){swipeStart=null;return}const t=e.touches[0];swipeStart={x:t.clientX,y:t.clientY}},{passive:true});
