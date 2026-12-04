@@ -253,7 +253,6 @@ function openHelp(){
  const body=items.map(x=>'<div class="cd sm" style="margin-top:8px"><b>'+x[0]+'</b><div class="mu sm" style="margin-top:5px">'+x[1]+'</div></div>').join('');
  sheet(en?'FAQ and Rules':'FAQ и правила',body+'<div class="cd sm" style="margin-top:8px"><b>'+(en?'Official Telegram documents':'Официальные документы Telegram')+'</b><div style="margin-top:6px"><a href="https://telegram.org/tos/bot-developers" target="_blank" rel="noopener">Bot Developer Terms</a><br><a href="https://telegram.org/tos/mini-apps" target="_blank" rel="noopener">Mini Apps Terms</a><br><a href="https://telegram.org/tos/stars" target="_blank" rel="noopener">Telegram Stars Terms</a></div></div>');
 }
-function openTopup(){toast('Пополнения через Telegram Stars, NFT и подарки отключены')}
 async function sync(){ // забрать начисления за оплаченные покупки
  if(!CONFIG.API||!tg?.initData)return;
  try{const {grants,friends,incoming}=await api('/api/sync');S.fr=friends||[];
@@ -398,7 +397,7 @@ $('sh').onclick=e=>{const b=e.target.closest('[data-a]');
  $('sh').hidden=true;
  ({don:()=>buyD(v),cpay:()=>buyC(v),cbuy:()=>customBuy(v)})[a]?.()};
 $('app').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const v=b.dataset.v;
- ({claim,dec:decrypt,daily,promo,copy,share,go:()=>go(v),topup:openTopup,transfer:openTransfer,help:openHelp,link:()=>openLink(v),ex:()=>{S.ex=S.ex?0:1;live()},sub:()=>{sub=v;render()},
+ ({claim,dec:decrypt,daily,promo,copy,share,go:()=>go(v),transfer:openTransfer,help:openHelp,link:()=>openLink(v),ex:()=>{S.ex=S.ex?0:1;live()},sub:()=>{sub=v;render()},
   bs:()=>buyS(v),bm:()=>buyM(v),don:()=>buyD(v),th:()=>{S.th=v;theme();save();render()},lang:()=>setLang(v)})[b.dataset.a]?.()};
 let swipeStart=null;
 $('app').addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button,input,textarea,select,a,[data-a]')){swipeStart=null;return}const t=e.touches[0];swipeStart={x:t.clientX,y:t.clientY}},{passive:true});
