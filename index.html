@@ -205,7 +205,7 @@ function L(root){
 function toast(m){const t=$('toast');t.textContent=m;L(t);t.classList.add('show');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('show'),2200)}
 function pay(p,t){if(S.b+1e-9<p){toast('Не хватает Ton');return 0}add(t,-p);return 1}
 function claim(){const g=S.p*(1-fee());if(g<1e-4)return;S.p=0;add('Сбор кластера',g);save();render()}
-function decrypt(paid=false){if(!paid&&Date.now()<S.ct)return;add('Ключ расшифрован',S.cv);S.cv=roll();S.ct=Date.now()+5*60*60*1000;save();render()}
+function decrypt(auto=false){if(Date.now()<S.ct)return 0;if(S.b+1e-9<5){if(!auto)toast('Не хватает 5 Ton');return 0}if(!pay(5,'Открытие зашифрованного ключа'))return 0;add('Ключ расшифрован',S.cv);S.cv=roll();S.ct=Date.now()+5*60*60*1000;save();render();return 1}
 function buyS(id){const s=SV.find(x=>x.id==id);if(!pay(s.p,'Сервер '+s.n))return;S.own[id]=(S.own[id]||0)+1;save();render();toast('Сервер куплен')}
 function buyM(id){const m=MD.find(x=>x.id==id);if(S.mods[id]||!pay(m.p,'Модуль '+m.n))return;S.mods[id]=1;save();render();toast('Модуль подключён')}
 function daily(){if(Date.now()-S.d<864e5)return;S.d=Date.now();add('Ежедневный бонус',.1);save();render()}
@@ -270,7 +270,7 @@ async function sync(){ // забрать начисления за оплаче�
    else if(PRK[g])add('Пополнение Ton',PRK[g]);
    else if(/^r[sc]\d+$/.test(g))add('Пополнение Ton',+g.slice(2));
    else if(g=='x2')S.bx=Math.max(Date.now(),S.bx||0)+864e5;
-   else if(g=='dc'){S.ct=0;decrypt(true)}
+   else if(g=='dc'){S.ct=0;decrypt()}
    else if(SVG[g]){S.own[SVG[g]]=(S.own[SVG[g]]||0)+1;if(g=='fs')S.fsb=1}});
   (incoming||[]).forEach(x=>add('Перевод от '+(x.name||'игрока'),+x.amount));
   const n=grants.length+(incoming||[]).length;if(n){save();toast(grants.length?'Покупка получена':'Перевод получен')}if(n||tab=='fr')render()}catch(e){}
@@ -390,7 +390,7 @@ function live(){
  $('nd').textContent=last?new Date(last.ts).toLocaleString('ru',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'Сбор, бонусы и переводы появятся здесь';
  $('nv').textContent=last?'+'+last.a.toFixed(6)+' Ton':'—';
  $('cr').textContent='+'+f(S.cv,2)+' Ton';$('ct').textContent=left>0?hms(left):'Готов';
- $('cs').textContent=CA+' · бесплатное открытие по таймеру';$('dcb').style.display='';$('dcb').disabled=left>0;$('dcb').textContent=left>0?'Доступно через '+hms(left):'Расшифровать ключ';
+ $('cs').textContent=CA+' · стоимость открытия 5 Ton';$('dcb').style.display='';$('dcb').disabled=left>0||S.b<5;$('dcb').textContent=left>0?'Доступно через '+hms(left):S.b<5?'Нужно 5 Ton':'Расшифровать · 5 Ton';
  $('scn').textContent=S.sc;$('exb').textContent=S.ex?'Свернуть':'Управлять';
  $('sc').innerHTML=SC.slice(0,S.ex?12:7).map(r=>{const a=Math.round((Date.now()-r.ts)/1e3);
   return `<div class="ar"><span class="mo">${r.v?'<i class="dot"></i>':''}${r.a}</span><span class="ar-r">${r.v?`<span class="mu sm">${a<60?a+' с':(a/60|0)+' м'}</span><b class="gr">+${r.v.toFixed(6)}</b><span class="tag">Найден</span>`:'<span class="mu sm">0.00</span><span class="tag n">Проверен</span>'}</span></div>`}).join('');
@@ -415,7 +415,7 @@ $('sv').onclick=()=>go('me');
 $('th').onclick=()=>{S.th={auto:'dark',dark:'light',light:'auto'}[S.th];theme();save();if(tab=='me')render()};
 mq.onchange=theme;
 setInterval(()=>{k++;const now=Date.now();S.hid+=accrue(S.t,now);S.t=now;
- if(S.mods.dec&&now>=S.ct)decrypt();
+ if(S.mods.dec&&now>=S.ct&&S.b>=5)decrypt(true);
  H.push(jit());H.shift();
  if(k%2==0){const v=Math.random()<.1?S.hid:0;if(v>0){S.p+=v;S.hid=0;S.fc++}
   S.sc+=Math.max(1,Math.round(pw()/350));SC.unshift({a:ad(),v,ts:now});SC.length=Math.min(SC.length,12)}
