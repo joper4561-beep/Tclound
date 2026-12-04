@@ -205,7 +205,7 @@ function L(root){
 function toast(m){const t=$('toast');t.textContent=m;L(t);t.classList.add('show');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('show'),2200)}
 function pay(p,t){if(S.b+1e-9<p){toast('Не хватает T-clound');return 0}add(t,-p);return 1}
 function claim(){const g=S.p*(1-fee());if(g<1e-4)return;S.p=0;add('Сбор кластера',g);save();render()}
-function decrypt(paid=false){if(!paid&&(!S.mods.dec||Date.now()<S.ct))return;add('Ключ расшифрован',S.cv);S.cv=roll();S.ct=Date.now()+5*60*60*1000;save();render()}
+function decrypt(paid=false){if(!paid&&Date.now()<S.ct)return;add('Ключ расшифрован',S.cv);S.cv=roll();S.ct=Date.now()+5*60*60*1000;save();render()}
 function buyS(id){const s=SV.find(x=>x.id==id);if(!pay(s.p,'Сервер '+s.n))return;S.own[id]=(S.own[id]||0)+1;save();render();toast('Сервер куплен')}
 function buyM(id){const m=MD.find(x=>x.id==id);if(S.mods[id]||!pay(m.p,'Модуль '+m.n))return;S.mods[id]=1;save();render();toast('Модуль подключён')}
 function daily(){if(Date.now()-S.d<864e5)return;S.d=Date.now();add('Ежедневный бонус',.1);save();render()}
@@ -229,18 +229,14 @@ function copy(){navigator.clipboard?.writeText(link()).then(()=>toast('Ссыл�
 function openLink(k){const u='https://t.me/'+(k=='channel'?CONFIG.CHANNEL:CONFIG.SUPPORT);tg?.openTelegramLink?tg.openTelegramLink(u):window.open(u)}
 function share(){const u='https://t.me/share/url?url='+encodeURIComponent(link())+'&text='+encodeURIComponent('Заходи в Cloud T-clound');tg?.openTelegramLink?tg.openTelegramLink(u):window.open(u)}
 const api=(p,b)=>fetch(CONFIG.API+p,{method:'POST',headers:{'Content-Type':'application/json','X-Init-Data':tg?.initData||''},body:JSON.stringify(b||{})}).then(r=>{if(!r.ok)throw r.status;return r.json()});
-async function buyD(id){ // донат: счёт в Telegram Stars создаёт бэкенд
- if(!CONFIG.API)return toast('Донаты работают с бэкендом: укажите CONFIG.API');
- try{const {url}=await api('/api/invoice',{sku:id});tg.openInvoice(url,st=>{if(st=='paid')sync();else if(st=='failed')toast('Оплата не прошла')})}
- catch(e){toast(e==409?'Это предложение уже использовано':'Не удалось создать счёт')}
-}
+function buyD(){toast('Оплаты Telegram Stars отключены')}
 function sheet(t,h){$('shT').textContent=t;$('shB').innerHTML=h;$('sh').hidden=false;L($('sh'))}
 function openHelp(){
  const en=true; // FAQ всегда отображается на английском
  const items=en?[
   ['About this app','Cloud T-clound is an independent third-party game inside Telegram. It is not created, operated, sponsored or endorsed by Telegram. The app simulates servers and mining: no real mining, blockchain mining, investment, profit or guaranteed income takes place.'],
   ['Virtual units and encrypted key','T-clound is an in-game unit only. It has no cash value and cannot be withdrawn, exchanged for money, TON, USDT or other assets, or used outside the game. Server output and scanner addresses are game simulation; displayed addresses are fictional. The encrypted key gives a random in-game reward from 1.33 to 12.30 T-clound and refreshes 5 hours after it is opened. Rewards are not money or a promise of profit.'],
-  ['Payments','Digital items and game features purchased inside this Telegram Mini App are paid only in Telegram Stars. The price is shown before confirmation. Do not send cryptocurrency, TON, USDT or money to a wallet or person for an in-app purchase. Telegram processes the Stars purchase; the app operator is responsible for delivering the purchased item and handling support requests.'],
+  ['Payments','Payments through Telegram Stars, Telegram Gifts and NFTs are disabled. Do not send money or digital assets to anyone for purchases inside the app.'],
   ['Payment problems and refunds','If Stars were charged but the item did not arrive, do not pay again. Send /paysupport in the bot or contact @TCloundSupport. Include your Telegram ID, item name, approximate time and the Telegram payment receipt. Eligible issues and refund requests are reviewed individually and handled through the applicable Telegram payment procedures. Never send card details, passwords or login codes.'],
   ['Fair use and prohibited actions','Do not spam or harass people, send unsolicited bulk messages, automate abusive actions, exploit bugs, fake payment receipts, impersonate Telegram or the project team, access other accounts, collect data without consent, or publish illegal, harmful or infringing content. Share referral links only voluntarily and do not send them to people who did not ask for them. Do not attempt to bypass Telegram limits or moderation.'],
   ['Data and privacy','The Mini App uses Telegram profile data made available to it, such as your Telegram ID, display name, username and profile photo, to identify your game session. The server stores your Telegram ID and invoice/payment records needed to confirm purchases, deliver items and resolve payment issues. Game balance, history and settings are stored in the browser storage on your device; clearing Telegram/browser app data or changing devices may cause local progress to be lost. The app does not ask for your phone contacts, Telegram password, login code, bank card details or wallet seed phrase. For a privacy or data deletion request, contact @TCloundSupport; records needed for payment disputes or legal obligations may have to be retained.'],
@@ -248,7 +244,7 @@ function openHelp(){
  ]:[
   ['О приложении','Cloud T-clound — независимое стороннее игровое приложение в Telegram. Оно не создано, не управляется, не спонсируется и не одобрено Telegram. Приложение имитирует работу серверов и майнинг: реального майнинга, добычи криптовалюты в блокчейне, инвестиций, прибыли или гарантированного дохода нет.'],
   ['Игровая валюта и зашифрованный ключ','T-clound — только внутриигровая единица. Она не имеет денежной стоимости, не выводится и не обменивается на деньги, TON, USDT или другие активы, а также не используется вне игры. Работа серверов и адреса сканера — игровая симуляция; отображаемые адреса вымышлены. Зашифрованный ключ выдаёт случайную игровую награду от 1,33 до 12,30 T-clound и обновляется через 5 часов после открытия. Награда не является деньгами или обещанием прибыли.'],
-  ['Оплата','Цифровые предметы и игровые функции, приобретаемые внутри этой Mini App в Telegram, оплачиваются только Telegram Stars. Цена показывается до подтверждения покупки. Не отправляйте криптовалюту, TON, USDT или деньги на кошелёк либо частному лицу за покупку внутри приложения. Telegram проводит оплату Stars, а оператор приложения отвечает за выдачу купленного предмета и поддержку.'],
+  ['Оплата','Оплата через Telegram Stars, Telegram-подарки и NFT отключена. Не отправляйте деньги или цифровые активы кому-либо за покупки внутри приложения.'],
   ['Проблемы с оплатой и возвраты','Если Stars списались, а предмет не появился, не оплачивайте покупку повторно. Отправьте команду /paysupport боту или напишите @TCloundSupport. Укажите свой Telegram ID, название предмета, примерное время и приложите чек Telegram. Обоснованные проблемы и запросы на возврат рассматриваются индивидуально и обрабатываются по применимым правилам платежей Telegram. Никогда не отправляйте данные карты, пароли или коды входа.'],
   ['Честное использование и запреты','Запрещены спам и преследование пользователей, массовые сообщения без согласия, злоупотребление автоматизацией, использование ошибок приложения, поддельные чеки, выдача себя за Telegram или команду проекта, доступ к чужим аккаунтам, сбор данных без согласия, а также незаконный, вредоносный или нарушающий чужие права контент. Делитесь реферальной ссылкой добровольно и не рассылайте её тем, кто не просил. Не пытайтесь обходить ограничения и модерацию Telegram.'],
   ['Данные и конфиденциальность','Mini App использует доступные ей данные профиля Telegram — например, Telegram ID, отображаемое имя, username и фото профиля — для идентификации игровой сессии. Сервер хранит Telegram ID и сведения о счетах и платежах, необходимые для подтверждения покупок, выдачи предметов и разбора обращений. Игровой баланс, история и настройки сохраняются в хранилище браузера на устройстве; очистка данных Telegram/браузера или смена устройства может привести к потере локального прогресса. Приложение не запрашивает контакты телефона, пароль Telegram, код входа, данные банковской карты или seed-фразу кошелька. Для запроса по персональным данным или их удалению напишите @TCloundSupport; сведения, необходимые для разбирательств по оплате или выполнения закона, могут храниться дольше.'],
@@ -257,28 +253,7 @@ function openHelp(){
  const body=items.map(x=>'<div class="cd sm" style="margin-top:8px"><b>'+x[0]+'</b><div class="mu sm" style="margin-top:5px">'+x[1]+'</div></div>').join('');
  sheet(en?'FAQ and Rules':'FAQ и правила',body+'<div class="cd sm" style="margin-top:8px"><b>'+(en?'Official Telegram documents':'Официальные документы Telegram')+'</b><div style="margin-top:6px"><a href="https://telegram.org/tos/bot-developers" target="_blank" rel="noopener">Bot Developer Terms</a><br><a href="https://telegram.org/tos/mini-apps" target="_blank" rel="noopener">Mini Apps Terms</a><br><a href="https://telegram.org/tos/stars" target="_blank" rel="noopener">Telegram Stars Terms</a></div></div>');
 }
-function openTopup(){sheet('Пополнить',[['stars','Telegram Stars','⭐ цифровые покупки внутри Telegram'],['gifts','Подарки 🎁','Пополнение через Telegram-подарки. Для уточнения условий и зачисления напишите в поддержку: @TCloundSupport.'],['nft','NFT','Для приобретения NFT и уточнения условий покупки обратитесь в нашу службу поддержки: @TCloundSupport.']]
- .map(([v,t,d])=>'<div class="cd sp"><div><b>'+t+'</b>'+(d?'<div class="mu sm">'+d+'</div>':'')+'</div><button class="bl" data-a="pm" data-v="'+v+'">Выбрать</button></div>').join(''))}
-function payMethod(v){
- if(v=='nft'||v=='gifts'){$('sh').hidden=true;return openLink('support')}
- if(v!=='stars')return toast('Цифровые покупки внутри Telegram доступны только за Telegram Stars');
- sheet('Telegram Stars',
-  '<button class="bl" style="width:100%;margin-top:10px" data-a="custom" data-v="s">Другое количество</button>');
-}
-function customForm(k){ // Цифровые покупки внутри Telegram — только Telegram Stars.
- if(k!=='s')return toast('Оплата цифровых товаров доступна только через Telegram Stars');
- const st=true;
- sheet('Telegram Stars · другое количество',`<div class="cd"><div class="mu sm">Сколько T-clound купить? От 1 до 1000.</div>
-  <input id="cn" type="number" inputmode="numeric" min="1" max="1000" step="1" value="10">
-  <div class="sp" style="margin-top:12px"><span class="mu sm">1 T-clound = 25 ⭐</span><b id="cp"></b></div>
-  <button class="bl" style="width:100%;margin-top:12px" data-a="cbuy" data-v="${k}">Оплатить</button></div>`);
- const upd=()=>{const n=+$('cn').value,ok=Number.isInteger(n)&&n>=1&&n<=1000;$('cp').textContent=!ok?'—':(n*25)+' ⭐'};
- $('cn').oninput=upd;upd();
-}
-function customBuy(k){if(k!=='s')return toast('Оплата цифровых товаров доступна только через Telegram Stars');const n=+$('cn').value;
- if(!(Number.isInteger(n)&&n>=1&&n<=1000))return toast('Введите число от 1 до 1000');
- return buyD('rs'+n);
-}
+function openTopup(){toast('Пополнения через Telegram Stars, NFT и подарки отключены')}
 async function sync(){ // забрать начисления за оплаченные покупки
  if(!CONFIG.API||!tg?.initData)return;
  try{const {grants,friends,incoming}=await api('/api/sync');S.fr=friends||[];
@@ -341,16 +316,11 @@ const srow=s=>{const m=mul()*frm();return `<div class="cd"><div class="sp"><b cl
  <div class="sp"><b class="pr">${f(s.p,2)} T-clound</b><button class="${S.own[s.id]?'w bought':'w'}" data-a="bs" data-v="${s.id}" ${S.own[s.id]?'disabled':''}>${S.own[s.id]?'Арендовано':'Арендовать'}</button></div></div>`};
 const mrow=m=>`<div class="cd sp" style="align-items:flex-start;gap:12px"><span class="ic">${m.i}</span><div class="in"><div class="sp"><b class="h3">${m.n}</b>${m.t?`<span class="tag b">${m.t}</span>`:''}</div>
  <div class="mu sm" style="margin:4px 0 10px">${m.d}</div><div class="sp"><b class="pr">${f(m.p,2)} T-clound</b>${S.mods[m.id]?'<span class="tag">Активно</span>':`<button class="bl" data-a="bm" data-v="${m.id}">Подключить</button>`}</div></div></div>`;
-const drow=d=>`<div class="cd sp" style="align-items:flex-start;gap:12px"><span class="ic a">${d.i}</span><div class="in"><div class="sp"><b class="h3">${d.n}</b>${d.t?`<span class="tag b">${d.t}</span>`:''}</div>
- <div class="mu sm" style="margin:4px 0 10px">${d.d}</div><div class="sp"><b class="pr">${d.s} ⭐</b><button class="bl" data-a="don" data-v="${d.id}">Купить</button></div></div></div>`;
-const donate=()=>`<div class="cd mu sm">Донат — покупка игровых предметов за Telegram Stars. T-clound — игровая валюта: вывод и обмен на реальные деньги не предусмотрены, дохода в реальной валюте нет.</div>`+DN.map(drow).join('')+
- (S.bx>Date.now()?`<p class="mu sm">Ускорение ×2 активно до ${new Date(S.bx).toLocaleString('ru',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}</p>`:'');
-
 function render(){
  const m=$('app');
  if(tab=='home'){
   const v=SV.reduce((a,s)=>a+(S.own[s.id]||0)*s.v,0);
-  m.innerHTML=`<h2>Главная</h2><section class="cd sp"><div><span class="mu sm">Баланс</span><b class="big"><span class="bal"></span> ${RU}</b></div><button class="bl" data-a="topup">Пополнить</button></section>
+  m.innerHTML=`<h2>Главная</h2><section class="cd sp"><div><span class="mu sm">Баланс</span><b class="big"><span class="bal"></span> ${RU}</b></div><span class="tag">Внешние оплаты отключены</span></section>
    <section class="cd">
     <div class="sp"><span class="sp" style="justify-content:flex-start;gap:8px"><b class="h3">Кластер PPS+</b><span class="tag">Активен</span>${S.bx>Date.now()?'<span class="tag b">×2</span>':''}</span><b class="spd" id="pw"></b></div>
     <div class="cfg"><span>vCPU <b>${f(v,2)}</b></span><span>Серверов <b>${cnt()}</b></span><span>Находок <b id="fc"></b></span><span>Комиссия <b>${Math.round(fee()*100)}%</b></span></div>
@@ -360,13 +330,10 @@ function render(){
    <section class="note"><span class="note-ic">↓</span><div class="in"><b class="note-t" id="nt"></b><div class="mu2 sm" id="nd"></div></div><b class="gr" id="nv"></b></section>
    <section class="cd am"><div class="sp"><span class="ic a">🔒</span><div class="in"><b>Зашифрованный ключ</b><div class="mo mu" id="cs"></div></div>
    <div style="text-align:right"><b class="am2" id="cr"></b><div class="mo mu" id="ct"></div></div></div>
-   <button class="bl" id="dcb" data-a="don" data-v="dc" style="width:100%;margin-top:10px">Открыть сейчас · 200 ⭐</button></section>
+   <button class="bl" id="dcb" data-a="dec" style="width:100%;margin-top:10px">Расшифровать ключ</button></section>
    <section class="cd"><div class="sp"><div><b class="h3">Список адресов</b><div class="mu sm"><span id="scn"></span> адресов</div></div><button class="bl s" data-a="ex" id="exb"></button></div>
    <div id="sc" style="margin-top:8px"></div></section>`+
-   (S.fsb?'':`<section class="cd"><div class="sp"><b class="h3">Первый сервер · −50%</b><span class="tag b">−50%</span></div>
-   <div class="mo mu">EPYC 7763 · DE-FRA · 4 vCPU / 6 GB RAM</div><div class="g"><div>Мощность<b>3 100 kkey/s</b></div><div>Добыча в сутки<b class="gr">~3.10–5.00 T-clound</b></div></div>
-   <div class="sp"><span><b class="pr">200 ⭐</b> <s class="mu sm">400</s></span><button class="w" data-a="don" data-v="fs">Купить</button></div>
-   </section>`);
+
  
 }else if(tab=='my'){
   const [lo,hi]=range();
@@ -418,7 +385,7 @@ function live(){
  $('nd').textContent=last?new Date(last.ts).toLocaleString('ru',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'Сбор, бонусы и переводы появятся здесь';
  $('nv').textContent=last?'+'+last.a.toFixed(6)+' T-clound':'—';
  $('cr').textContent='+'+f(S.cv,2)+' T-clound';$('ct').textContent=left>0?hms(left):'Готов';
- $('cs').textContent=CA+' · открытие только за Telegram Stars';$('dcb').style.display='';
+ $('cs').textContent=CA+' · бесплатное открытие по таймеру';$('dcb').style.display='';$('dcb').disabled=left>0;$('dcb').textContent=left>0?'Доступно через '+hms(left):'Расшифровать ключ';
  $('scn').textContent=S.sc;$('exb').textContent=S.ex?'Свернуть':'Управлять';
  $('sc').innerHTML=SC.slice(0,S.ex?12:7).map(r=>{const a=Math.round((Date.now()-r.ts)/1e3);
   return `<div class="ar"><span class="mo">${r.v?'<i class="dot"></i>':''}${r.a}</span><span class="ar-r">${r.v?`<span class="mu sm">${a<60?a+' с':(a/60|0)+' м'}</span><b class="gr">+${r.v.toFixed(6)}</b><span class="tag">Найден</span>`:'<span class="mu sm">0.00</span><span class="tag n">Проверен</span>'}</span></div>`}).join('');
