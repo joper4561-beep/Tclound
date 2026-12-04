@@ -231,13 +231,34 @@ function share(){const u='https://t.me/share/url?url='+encodeURIComponent(link()
 const api=(p,b)=>fetch(CONFIG.API+p,{method:'POST',headers:{'Content-Type':'application/json','X-Init-Data':tg?.initData||''},body:JSON.stringify(b||{})}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 function buyD(){toast('Оплаты Telegram Stars отключены')}
 function sheet(t,h){$('shT').textContent=t;$('shB').innerHTML=h;$('sh').hidden=false;L($('sh'))}
+const TON_WALLET='UQC7gYLOThfiz3elbgKEw818iDAM86JGj-eXiyDmuOp3GR2f';
+function copyTonAddress(){
+ const done=()=>toast('TON-адрес скопирован');
+ if(navigator.clipboard?.writeText){
+  navigator.clipboard.writeText(TON_WALLET).then(done,()=>fallbackCopyTon());
+ }else fallbackCopyTon();
+}
+function fallbackCopyTon(){
+ const input=document.createElement('textarea');
+ input.value=TON_WALLET;input.style.position='fixed';input.style.opacity='0';
+ document.body.appendChild(input);input.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+ input.remove();toast(ok?'TON-адрес скопирован':'Не удалось скопировать адрес');
+}
 function openTopup(){
  sheet('Пополнить',
+  '<div class="cd sp" style="align-items:center"><div class="in"><b>CryptoBot (TON)</b><div class="mu sm" style="margin-top:5px">Пополнение в сети TON. Отправляйте только TON на указанный адрес. После перевода пришлите хеш транзакции в поддержку для проверки и ручного зачисления.</div></div><button class="bl" data-a="pm" data-v="crypto">Выбрать</button></div>'+
   '<div class="cd sp" style="align-items:center"><div class="in"><b>Подарки 🎁</b><div class="mu sm" style="margin-top:5px">Пополнение через Telegram-подарки. Для уточнения условий и зачисления напишите в поддержку: @TCloundSupport.</div></div><button class="bl" data-a="pm" data-v="gifts">Выбрать</button></div>'+
   '<div class="cd sp" style="align-items:center"><div class="in"><b>NFT</b><div class="mu sm" style="margin-top:5px">Для приобретения NFT и уточнения условий покупки обратитесь в нашу службу поддержки: @TCloundSupport.</div></div><button class="bl" data-a="pm" data-v="nft">Выбрать</button></div>');
 }
 function payMethod(v){
  if(v==='gifts'||v==='nft'){ $('sh').hidden=true; openLink('support'); return; }
+ if(v==='crypto'){
+  sheet('CryptoBot (TON)',
+   '<div class="cd"><b>Адрес для пополнения</b><div class="mo" style="overflow-wrap:anywhere;user-select:text;margin-top:8px">'+TON_WALLET+'</div><button class="bl" data-a="copyton" style="width:100%;margin-top:10px">Скопировать адрес</button></div>'+
+   '<div class="cd"><b>Как пополнить</b><div class="mu sm" style="margin-top:6px">1. Откройте @CryptoBot или TON-кошелёк. 2. Отправьте TON в сети TON на адрес выше. 3. Сохраните хеш транзакции и отправьте его в @TCloundSupport вместе со своим Telegram ID и суммой перевода. После проверки поддержка вручную зачислит Ton.</div><div class="mu sm" style="margin-top:8px">Не отправляйте другие монеты или токены. Не отправляйте seed-фразу и коды доступа.</div><button class="bl" data-a="tosupport" style="width:100%;margin-top:10px">Отправить чек в поддержку</button></div>');
+  return;
+ }
 }
 function openHelp(){
  const en=true; // FAQ всегда отображается на английском
@@ -400,6 +421,8 @@ $('sh').onclick=e=>{const b=e.target.closest('[data-a]');
  if(e.target.id=='sh'||b?.dataset.a=='close'){$('sh').hidden=true;return}
  if(!b)return;const a=b.dataset.a,v=b.dataset.v;
  if(a=='pm')return payMethod(v);
+ if(a=='copyton')return copyTonAddress();
+ if(a=='tosupport'){ $('sh').hidden=true; openLink('support'); return; }
  if(a=='custom')return customForm(v);
  if(a=='tsend')return sendTransfer();
  $('sh').hidden=true;
