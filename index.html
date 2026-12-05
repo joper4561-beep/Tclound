@@ -106,7 +106,7 @@ const UN=[U.first_name,U.last_name].filter(Boolean).join(' ')||'Игрок';
 const UH=U.username?'@'+U.username:'';
 // lo–hi: добыча в сутки (Ton) за один сервер; p: цена в Ton
 const SV=[
- {id:'s0',n:'Shared-0 · 0.25 vCPU / 256 MB',v:.25,cpu:'EPYC Shared',loc:'NL-AMS',kh:350,lo:0,hi:0,p:0},
+ {id:'s0',n:'Shared-0 · 0.25 vCPU / 256 MB',v:.25,cpu:'EPYC Shared',loc:'NL-AMS',kh:350,lo:.30,hi:.30,p:0},
  {id:'s1',n:'Server 1 · 1 vCPU / 1 GB RAM',v:1,cpu:'EPYC 7543',loc:'NL-AMS',kh:700,lo:.35,hi:.35,p:2},
  {id:'s2',n:'Server 2 · 2 vCPU / 4 GB RAM',v:2,cpu:'EPYC 7763',loc:'DE-FRA',kh:1750,lo:.75,hi:.75,p:4.5,tag:'Популярный'},
  {id:'s3',n:'Server 3 · 4 vCPU / 6 GB RAM',v:4,cpu:'EPYC 7763',loc:'DE-FRA',kh:3100,lo:1.2,hi:1.2,p:7.2},
