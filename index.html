@@ -368,9 +368,9 @@ function render(){
 }else if(tab=='my'){
   const [lo,hi]=range();
   m.innerHTML=`<div class="sp" style="margin-top:12px"><h2 style="margin:0">Мои серверы</h2><button class="w" data-a="go" data-v="shop">+ Добавить</button></div>
-   <div class="cd g" style="grid-template-columns:repeat(3,1fr);text-align:center"><div>kkey/s<b>${f(pw())}</b></div><div>Ton в сутки<b class="gr">~${f(lo,2)}–${f(hi,2)}</b></div><div>комиссия<b>${Math.round(fee()*100)}%</b></div></div>`+
+   <div class="cd g" style="grid-template-columns:repeat(3,1fr);text-align:center"><div>kkey/s<b>${f(pw())}</b></div><div>Ton в сутки<b class="gr">~${lo===hi?f(lo,2):f(lo,2)+'–'+f(hi,2)}</b></div><div>комиссия<b>${Math.round(fee()*100)}%</b></div></div>`+
    SV.filter(s=>S.own[s.id]).map(s=>`<div class="cd"><div class="sp"><b class="h3">${s.n}</b><span class="tag b">${s.p?'Куплен ×'+S.own[s.id]:'Стартовый · бесплатно'}</span></div>
-   <div class="mo mu">${s.cpu} · ${s.loc}</div><div class="g"><div>Скорость<b>${f(s.kh*S.own[s.id])} kkey/s</b></div><div>Добыча в сутки<b class="gr">~${f(s.lo*S.own[s.id]*mul()*frm(),2)}–${f(s.hi*S.own[s.id]*mul()*frm(),2)}</b></div></div></div>`).join('');
+   <div class="mo mu">${s.cpu} · ${s.loc}</div><div class="g"><div>Скорость<b>${f(s.kh*S.own[s.id])} kkey/s</b></div><div>Добыча в сутки<b class="gr">~${f(s.lo*S.own[s.id]*mul()*frm(),2)}${s.lo===s.hi?'':'–'+f(s.hi*S.own[s.id]*mul()*frm(),2)}</b></div></div></div>`).join('');
  }else if(tab=='shop'){
   m.innerHTML=`<h2>Магазин</h2>`+SV.filter(s=>s.p).map(srow).join('');
  }else if(tab=='fr'){
@@ -411,7 +411,7 @@ function live(){
  $('ch').setAttribute('points',ys.map((y,i)=>`${(i*300/59).toFixed(1)},${y.toFixed(1)}`).join(' '));
  $('cdot').style.top=`calc(${(ys[59]/96*100).toFixed(2)}% - 4px)`;
  $('pd').textContent=g.toFixed(6);$('cb').disabled=g<1e-4;
- $('dg').textContent=f4(got)+' / '+f4(T);$('dy').textContent=f(lo,2)+'–'+f(hi,2);
+ $('dg').textContent=f4(got)+' / '+f4(T);$('dy').textContent=lo===hi?f(lo,2):f(lo,2)+'–'+f(hi,2);
  $('fc').textContent=f(S.fc);
  const last=S.log.find(x=>x.a>0);
  $('nt').textContent=last?last.t:'Зачислений пока нет';
